@@ -61,6 +61,13 @@ class HousePlanItemsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "an unknown kind or oversized amount re-renders instead of raising" do
+    post house_plan_items_url, params: { house_plan_item: { name: "X", kind: "bogus", amount: "1", start_month: "2026-10" } }
+    assert_response :unprocessable_entity
+
+    post house_plan_items_url, params: { house_plan_item: { name: "X", kind: "expense", amount: "1e20", start_month: "2026-10" } }
+    assert_response :unprocessable_entity
+  end
   test "update changes only the amount and keeps the categories when they are not sent" do
     patch house_plan_item_url(@item), params: { house_plan_item: { amount: "1250" } }
 

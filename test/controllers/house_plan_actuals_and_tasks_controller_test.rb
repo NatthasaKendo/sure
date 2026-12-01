@@ -62,6 +62,21 @@ class HousePlanActualsAndTasksControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "ticking a task without a value unticks it instead of raising" do
+    task = @plan.tasks.create!(title: "Done already", done: true)
+
+    patch house_plan_task_url(task), params: { house_plan_task: { done: "" } }
+
+    assert_redirected_to house_plan_url
+    assert_not task.reload.done
+  end
+
+  test "an oversized balance is refused with a message" do
+    patch house_plan_actual_url(month: "2026-10"), params: { house_plan_actual: { balance: "1e20" } }
+
+    assert_redirected_to house_plan_url
+    assert_empty @plan.actuals.reload
+  end
   test "a blank task is refused" do
     assert_no_difference "@plan.tasks.count" do
       post house_plan_tasks_url, params: { house_plan_task: { title: "" } }

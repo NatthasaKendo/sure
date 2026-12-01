@@ -38,6 +38,11 @@ class HousePlanScenariosControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "an oversized price re-renders instead of raising" do
+    post house_plan_scenarios_url, params: { house_plan_scenario: { name: "B", purchase_month: "2030-01", house_price: "1e20" } }
+
+    assert_response :unprocessable_entity
+  end
   test "update changes the scenario" do
     patch house_plan_scenario_url(@scenario), params: { house_plan_scenario: { house_price: "2100000" } }
 

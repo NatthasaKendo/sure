@@ -12,7 +12,7 @@ class HousePlanTasksController < ApplicationController
   end
 
   def update
-    @house_plan.tasks.find(params[:id]).update!(done: params.require(:house_plan_task).permit(:done)[:done])
+    @house_plan.tasks.find(params[:id]).update!(done: ActiveModel::Type::Boolean.new.cast(params.require(:house_plan_task)[:done]) || false)
     redirect_to_house_plan
   end
 

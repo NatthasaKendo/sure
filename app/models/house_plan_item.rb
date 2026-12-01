@@ -4,7 +4,7 @@ class HousePlanItem < ApplicationRecord
   has_many :house_plan_item_categories, dependent: :destroy
   has_many :categories, through: :house_plan_item_categories
 
-  enum :kind, { income: "income", expense: "expense", lump_sum: "lump_sum" }
+  enum :kind, { income: "income", expense: "expense", lump_sum: "lump_sum" }, validate: true
 
   attribute :start_month, HousePlan::MonthType.new
   attribute :end_month, HousePlan::MonthType.new
@@ -14,7 +14,7 @@ class HousePlanItem < ApplicationRecord
 
   validates :name, presence: true, length: { maximum: 255 }
   validates :kind, :start_month, presence: true
-  validates :amount, numericality: { greater_than_or_equal_to: 0 }
+  validates :amount, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: HousePlan::MAX_AMOUNT }
   validate :end_month_not_before_start_month
   validate :categories_must_belong_to_family
 
