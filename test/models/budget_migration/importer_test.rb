@@ -246,6 +246,30 @@ class BudgetMigration::ImporterTest < ActiveSupport::TestCase
     import
   end
 
+  test "plan settings missing from the source stay neutral and are reported" do
+    Account.any_instance.stubs(:sync_later)
+
+    summary = import(source: StubSource.new(plan_settings: { "gross_income" => 50_000 }))
+
+    plan = @family.house_plan
+    assert_equal 50_000, plan.gross_income
+    assert_equal 0, plan.net_income
+    assert_equal 0, plan.living_expense
+    assert_nil plan.gov_measure_end
+    assert_equal Date.current.beginning_of_month, plan.start_month
+    assert_includes summary.warnings, "House plan setting net_income is missing in the source, left at the Sure default"
+    assert_not_includes summary.warnings, "House plan setting gross_income is missing in the source, left at the Sure default"
+  end
+
+  test "limits are skipped with the real reason when the household budget is off" do
+    Account.any_instance.stubs(:sync_later)
+    @family.update!(personal_budgets: true, household_budget_enabled: false)
+
+    summary = import
+
+    assert summary.warnings.any? { |warning| warning.include?("turned its household budget off") }, summary.warnings.inspect
+    assert_equal 0, summary.counts[:budgets][:created]
+  end
   test "the summary lists every section" do
     Account.any_instance.stubs(:sync_later)
 

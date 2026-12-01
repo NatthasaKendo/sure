@@ -32,11 +32,13 @@ class BudgetMigration::Importer
     "💡" => "lightbulb", "🧾" => "receipt", "📚" => "book-open", "✈" => "plane", "📦" => "package"
   }.freeze
 
-  PLAN_DEFAULTS = {
-    "start_month" => "2026-10", "starting_cash" => 0, "gross_income" => 45_000, "net_income" => 43_000,
-    "comfort_pct" => 30, "bank_dsr_min_pct" => 40, "bank_dsr_max_pct" => 50, "emergency_months" => 3,
-    "living_expense" => 13_000, "gov_measure_end" => "2027-06", "horizon_months" => 72, "savings_account_ids" => []
-  }.freeze
+  # The plan settings the budget app stores. A key the source lacks is left at
+  # the plan's own default (zero money, the current month, no fee measure),
+  # never at a figure of ours, and the run says so.
+  PLAN_SETTING_KEYS = %w[
+    start_month starting_cash gross_income net_income comfort_pct bank_dsr_min_pct bank_dsr_max_pct
+    emergency_months living_expense gov_measure_end horizon_months
+  ].freeze
 
   LIABILITY_TYPES = %w[CreditCard].freeze
 
@@ -302,7 +304,7 @@ class BudgetMigration::Importer
 
         unless budget
           rows.each { summary.record(:budgets, :skipped) }
-          summary.warn("Budget #{month}: outside the months Sure can budget, skipped #{rows.size} limit(s)")
+          summary.warn("Budget #{month}: #{budget_skip_reason(start_date)}, skipped #{rows.size} limit(s)")
           next
         end
 
@@ -310,6 +312,16 @@ class BudgetMigration::Importer
 
         allocated = budget.budget_categories.sum(:budgeted_spending)
         budget.update!(budgeted_spending: [ budget.budgeted_spending.to_d, allocated ].max)
+      end
+    end
+
+    # Sure budgets the household budget only while the family keeps it; the
+    # other reason a month comes back empty is a date Sure will not budget.
+    def budget_skip_reason(start_date)
+      if start_date && family.personal_budgets? && !family.household_budget_enabled?
+        "the family has turned its household budget off, and limits are imported into the household budget"
+      else
+        "outside the months Sure can budget"
       end
     end
 
@@ -344,7 +356,10 @@ class BudgetMigration::Importer
     def import_plan_settings(plan)
       return summary.record(:plan_settings, :existing) if mapped("plan_settings", 1, HousePlan)
 
-      data = PLAN_DEFAULTS.merge(source.plan_settings.to_h.stringify_keys)
+      data = source.plan_settings.to_h.stringify_keys
+      (PLAN_SETTING_KEYS - data.keys).each do |key|
+        summary.warn("House plan setting #{key} is missing in the source, left at the Sure default")
+      end
       account_ids = Array(data["savings_account_ids"]).filter_map do |id|
         account = accounts_by_source_id[id.to_s]
 
@@ -356,9 +371,7 @@ class BudgetMigration::Importer
         account.id
       end
 
-      plan.assign_attributes(data.slice(*%w[start_month starting_cash gross_income net_income comfort_pct
-                                            bank_dsr_min_pct bank_dsr_max_pct emergency_months living_expense
-                                            gov_measure_end horizon_months]).merge(currency: CURRENCY))
+      plan.assign_attributes(data.slice(*PLAN_SETTING_KEYS).compact.merge(currency: CURRENCY))
       plan.savings_account_ids = account_ids
       plan.save!
 
