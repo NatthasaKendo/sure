@@ -67,8 +67,11 @@ class HousePlansController < ApplicationController
       submitted.to_h { |key, value| [ key, bounded(value.to_s.to_d, CALCULATOR_LIMITS.fetch(key)) ] }
     end
 
+    # Rounded so a crafted value with thousands of digits can't make the exact
+    # decimal mortgage maths slow; NaN/Infinity fall back to the minimum.
     def bounded(number, limits)
-      number = number.clamp(limits.begin, limits.end)
+      number = limits.begin unless number.finite?
+      number = number.round(4).clamp(limits.begin, limits.end)
       (number == number.to_i ? number.to_i : number).to_s
     end
 

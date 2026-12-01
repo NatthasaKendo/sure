@@ -144,6 +144,14 @@ class HousePlansControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name='calc[down]'][value='0']"
   end
 
+  test "calculator rate is rounded and non-finite figures fall back to the minimum" do
+    get house_plan_url(calc: { rate: "6.#{'1' * 5000}", years: "NaN", price: "Infinity" })
+
+    assert_response :success
+    assert_select "input[name='calc[rate]'][value='6.1111']"
+    assert_select "input[name='calc[years]'][value='1']"
+  end
+
   test "an oversized setting is refused, not a server error" do
     patch house_plan_url, params: { house_plan: { starting_cash: "1e20" } }
 
