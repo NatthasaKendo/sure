@@ -1,0 +1,14 @@
+<%# locals: (import:) %>
+<% bank_label = t("thai_statement_import.banks.#{import.statement_bank}", default: "") %>
+
+<%= render DS::Alert.new(variant: :info, message: t("thai_statement_import.review.summary", bank: bank_label, count: import.rows_count, account: import.account&.name)) %>
+
+<% if import.statement_warnings.any? %>
+  <%= render DS::Alert.new(variant: :warning, title: t("thai_statement_import.review.warnings_title")) do %>
+    <ul class="list-disc pl-4 space-y-1">
+      <% import.statement_warnings.each do |warning| %>
+        <li><%= warning %></li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

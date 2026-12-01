@@ -1,0 +1,186 @@
+---
+th:
+  house_plans:
+    title: แผนซื้อบ้าน
+    nav: แผนซื้อบ้าน
+    cancel: ยกเลิก
+    save: บันทึก
+    year_offset: 543
+    month_label: "%{month} %{year}"
+    kinds:
+      income: รายรับ
+      expense: รายจ่าย
+      lump_sum: เงินก้อนเข้า
+    show:
+      title: แผนซื้อบ้าน
+      subtitle: วางแผนเงินออมและเทียบสถานการณ์ซื้อบ้าน
+      settings: ตั้งค่าแผน
+      over_plan:
+        title: ยอดจริงไม่เป็นไปตามแผน
+        message: รายจ่าย/รายรับจริงของรายการที่เชื่อมไว้แย่กว่าแผน %{amount}/เดือน ประมาณการยังคิดจากยอดตามแผน กด "ใช้ยอดจริง" ที่รายการเพื่อปรับแผน
+    edit:
+      title: ตั้งค่าแผน
+      subtitle: สมมติฐานที่ใช้คำนวณประมาณการ
+      savings_accounts: บัญชีเงินเก็บซื้อบ้าน
+      savings_accounts_hint: ใช้ยอดคงเหลือสิ้นเดือนของบัญชีเหล่านี้กรอกยอดจริงให้อัตโนมัติ
+      no_accounts: ยังไม่มีบัญชีให้เชื่อม
+      start_month: เดือนเริ่มแผน
+      starting_cash: เงินเก็บที่มีอยู่แล้ว
+      gross_income: เงินเดือน (ก่อนหัก)
+      net_income: รายได้สุทธิ
+      comfort_pct: ค่าผ่อนระดับสบาย (% ของสุทธิ)
+      emergency_months: เงินสำรองฉุกเฉิน (เดือน)
+      bank_dsr_min: DSR ธนาคารต่ำสุด (% ของรายได้รวม)
+      bank_dsr_max: DSR ธนาคารสูงสุด (% ของรายได้รวม)
+      living_expense: ค่าครองชีพ/เดือน
+      living_expense_hint: บัตรเครดิต + ค่าใช้จ่ายทั่วไป ไม่รวมรายการเงินออม
+      gov_measure_end: มาตรการรัฐค่าโอนหมด
+      gov_measure_end_hint: เว้นว่างไว้หากไม่มีมาตรการ
+      horizon_months: ระยะคำนวณ (เดือน)
+    update:
+      success: บันทึกการตั้งค่าแผนแล้ว
+    stats:
+      label: สรุปแผน
+      saving_this_month: ออมได้เดือนนี้
+      projected_cash: เงินสดคาดการณ์
+      end_of_month: สิ้นเดือน %{month}
+      actual_vs_plan: ยอดจริง vs แผน
+      no_actual_yet: ยังไม่ได้บันทึกยอดจริง
+      comfortable_loan: วงเงินกู้ระดับสบาย
+      payment_up_to: ผ่อน ≤ %{amount}/เดือน
+    projection_chart:
+      title: ประมาณการเงินสดสะสม
+      description: เงินสดตามแผนแต่ละเดือน
+      empty: ต้องมีอย่างน้อยสองเดือนจึงจะแสดงกราฟได้
+    scenarios:
+      title: สถานการณ์ซื้อบ้าน
+      add: เพิ่มสถานการณ์
+      empty: ยังไม่มีสถานการณ์ เพิ่มสักรายการเพื่อดูว่าการซื้อบ้านเข้ากับแผนหรือไม่
+    scenario:
+      status:
+        ok: สบาย
+        tight: ตึงมือ
+        short: ไม่พอ
+      edit: แก้ไขสถานการณ์
+      delete: ลบสถานการณ์
+      delete_confirm: ลบสถานการณ์นี้?
+      loan_amount: ยอดกู้
+      years:
+        other: "%{count} ปี"
+      monthly_payment: ค่าผ่อน/เดือน
+      pct_of_net: "%{pct}% ของรายได้สุทธิ"
+      pct_of_gross: "%{pct}% ของรายได้รวม"
+      down_payment: เงินดาวน์
+      other_costs: ค่าใช้จ่ายอื่นตอนซื้อ
+      fees: ค่าโอน + จดจำนอง
+      fees_reduced: มาตรการรัฐ 0.01%
+      fees_normal: ประมาณ 1% + 1%
+      cash_needed: เงินสดที่ต้องใช้
+      projected_cash: เงินสดคาดการณ์
+      out_of_range: อยู่นอกช่วงที่คำนวณ
+      cash_left: เหลือหลังซื้อ
+      reserve: "เงินสำรอง %{amount}"
+      ready_by: เงินพร้อม (รวมสำรอง) ภายใน
+      not_reachable: ไม่ถึงในช่วงที่คำนวณ
+      monthly_leftover: เหลือ/เดือน หลังผ่อน
+      extra_monthly: "ค่าใช้จ่ายเพิ่ม/เดือน: %{amount}"
+    timeline:
+      title: ไทม์ไลน์
+      description: ช่วงเวลาที่เงินออมรายเดือนเปลี่ยน
+      per_month: "%{amount}/เดือน"
+      lump_sum: เงินก้อน
+      balance_at_end: ยอดสะสมปลายช่วง
+    calculator:
+      title: เครื่องคิดเงินกู้
+      description: กู้ได้เท่าไหร่ที่ดอกเบี้ยนี้
+      interest_rate: ดอกเบี้ย (%/ปี)
+      loan_years: ระยะกู้ (ปี)
+      house_price: ราคาบ้าน
+      down_payment: เงินดาวน์
+      loan_amount: ยอดกู้
+      monthly_payment: ค่าผ่อน/เดือน
+      pct_of_net: "%{pct}% ของรายได้สุทธิ"
+      per_million: ค่าผ่อนต่อเงินกู้ 1 ล้าน
+      comfort_level: "ระดับสบาย (%{pct}% ของรายได้สุทธิ)"
+      payment_up_to: "ผ่อน ≤ %{amount}/เดือน"
+      bank_ceiling: "เพดานธนาคาร (DSR %{min}-%{max}% ของรายได้รวม)"
+    items:
+      title: รายรับ / รายจ่าย
+      description: รายการประจำพร้อมเดือนสิ้นสุด และเงินก้อนที่ได้คืน
+      add: เพิ่มรายการ
+      empty: ยังไม่มีรายการ เพิ่มรายรับ เงินออม และรายจ่ายเพื่อสร้างประมาณการ
+      name: ชื่อ
+      kind: ประเภท
+      amount: จำนวนเงิน
+      actual: จริง (เฉลี่ย 3 เดือน)
+      start_month: เดือนเริ่ม
+      end_month: เดือนสิ้นสุด
+      ongoing: ต่อเนื่อง
+      notes: หมายเหตุ
+      actions: จัดการ
+      edit: แก้ไขรายการ
+      delete: ลบรายการ
+      delete_confirm: ลบรายการนี้?
+    item_actual:
+      no_linked_data: ไม่มีข้อมูล
+      this_month: "เดือนนี้ถึงตอนนี้ %{amount}"
+      use_actual: ใช้ยอดจริง
+      use_actual_confirm: "ตั้ง \"%{name}\" เป็น %{amount}/เดือน ในแผน?"
+    actual_log:
+      title: บันทึกยอดเงินออมจริง
+      description: ยอดคงเหลือสิ้นเดือนของบัญชีเงินเก็บ กรอกตัวเลขเพื่อแทนที่ยอดของเดือนนั้น
+      empty: แผนยังไม่เริ่ม
+      month: เดือน
+      plan: แผน
+      actual: ยอดจริง
+      difference: ส่วนต่าง
+      actual_for: "ยอดจริงของ %{month}"
+      auto: อัตโนมัติ
+    tasks:
+      title: เช็กลิสต์
+      add_placeholder: เพิ่มรายการ
+      add: เพิ่ม
+      remove: ลบรายการ
+  house_plan_items:
+    new:
+      title: รายการใหม่
+    edit:
+      title: แก้ไขรายการ
+    create:
+      success: เพิ่มรายการแล้ว
+    update:
+      success: อัปเดตรายการแล้ว
+    destroy:
+      success: ลบรายการแล้ว
+    form:
+      name: ชื่อ
+      kind: ประเภท
+      amount: จำนวนเงิน
+      start_month: เดือนเริ่ม (เดือนที่ได้รับ สำหรับเงินก้อน)
+      end_month: เดือนสิ้นสุด (ไม่บังคับ)
+      ongoing: ต่อเนื่อง
+      notes: หมายเหตุ
+      categories: เทียบกับหมวดหมู่ (ไม่บังคับ)
+      categories_hint: รายการจริงในหมวดหมู่เหล่านี้จะถูกนำมาเทียบกับรายการนี้
+  house_plan_scenarios:
+    new:
+      title: สถานการณ์ใหม่
+    edit:
+      title: แก้ไขสถานการณ์
+    create:
+      success: เพิ่มสถานการณ์แล้ว
+    update:
+      success: อัปเดตสถานการณ์แล้ว
+    destroy:
+      success: ลบสถานการณ์แล้ว
+    form:
+      name: ชื่อสถานการณ์
+      purchase_month: เดือนที่ซื้อ
+      house_price: ราคาบ้าน
+      down_payment: เงินดาวน์
+      annual_rate: ดอกเบี้ย (%/ปี)
+      years: ระยะกู้ (ปี)
+      other_costs: ค่าใช้จ่ายอื่นตอนซื้อ
+      other_costs_hint: เงินจอง ประกันอัคคีภัย ส่วนกลาง เฟอร์นิเจอร์ ฯลฯ
+      extra_monthly: ค่าใช้จ่ายเพิ่ม/เดือน หลังย้ายเข้า
+      extra_monthly_hint: น้ำ ไฟ ส่วนกลาง เน็ต

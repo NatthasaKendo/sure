@@ -1,0 +1,198 @@
+---
+th:
+  UI:
+    period_picker:
+      aria_label: "ช่วงเวลา: %{period}"
+    account:
+      activity_feed:
+        toggle_selection_checkboxes: "สลับการเลือก"
+      balance_reconciliation:
+        labels:
+          adjustments: "ปรับปรุง"
+          buys: "ซื้อ"
+          change_in_brokerage_cash: "การเปลี่ยนแปลงเงินสดในบัญชีหลักทรัพย์"
+          change_in_holdings_market: "การเปลี่ยนแปลงของสินทรัพย์ที่ถือ (ราคาตลาด)"
+          change_in_holdings_trades: "การเปลี่ยนแปลงของสินทรัพย์ที่ถือ (ซื้อ/ขาย)"
+          charges: "ค่าใช้จ่าย"
+          end_balance: "ยอดคงเหลือปลายงวด"
+          end_principal: "เงินต้นปลายงวด"
+          end_value: "มูลค่าปลายงวด"
+          final_balance: "ยอดคงเหลือสุดท้าย"
+          final_principal: "เงินต้นสุดท้าย"
+          final_value: "มูลค่าสุดท้าย"
+          market_changes: "การเปลี่ยนแปลงของตลาด"
+          net_cash_flow: "กระแสเงินสดสุทธิ"
+          net_principal_change: "การเปลี่ยนแปลงเงินต้นสุทธิ"
+          net_value_change: "การเปลี่ยนแปลงมูลค่าสุทธิ"
+          payments: "การชำระเงิน"
+          sells: "ขาย"
+          start_balance: "ยอดคงเหลือต้นงวด"
+          start_principal: "เงินต้นต้นงวด"
+          start_value: "มูลค่าต้นงวด"
+        tooltips:
+          adjustments: "การกระทบยอดด้วยตนเองหรือการปรับปรุงอื่นๆ"
+          adjustments_asset: "การปรับมูลค่าด้วยตนเองหรือการประเมินราคา"
+          buys: "การซื้อคริปโตในวันนั้น"
+          change_in_brokerage_cash: "การเปลี่ยนแปลงสุทธิของเงินสดจากการฝาก ถอน และซื้อขาย"
+          change_in_holdings_market: "การเปลี่ยนแปลงมูลค่าสินทรัพย์ที่ถือจากราคาตลาด"
+          change_in_holdings_trades: "ผลต่อสินทรัพย์ที่ถือจากการซื้อและขายหลักทรัพย์"
+          charges: "ค่าใช้จ่ายใหม่ที่เกิดขึ้นในวันนั้น"
+          end_balance: "ยอดคงเหลือที่คำนวณได้หลังจากทุกรายการ"
+          end_balance_investment: "ยอดคงเหลือที่คำนวณได้หลังจากทุกกิจกรรม"
+          end_principal: "เงินต้นที่คำนวณได้หลังจากทุกรายการ"
+          end_value: "มูลค่าที่คำนวณได้หลังจากการเปลี่ยนแปลงทั้งหมด"
+          final_balance: "ยอดคงเหลือสุดท้ายของบัญชีในวันนั้น"
+          final_balance_credit: "ยอดค้างชำระสุดท้ายของวันนั้น"
+          final_balance_crypto: "มูลค่าคริปโตที่ถือสุดท้ายของวันนั้น"
+          final_balance_investment: "มูลค่าพอร์ตสุดท้ายของวันนั้น"
+          final_principal: "เงินต้นคงเหลือสุดท้ายของวันนั้น"
+          final_value: "มูลค่าสินทรัพย์สุดท้ายของวันนั้น"
+          market_changes: "การเปลี่ยนแปลงมูลค่าจากราคาตลาด"
+          net_cash_flow: "การเปลี่ยนแปลงสุทธิของยอดคงเหลือจากทุกรายการในวันนั้น"
+          net_principal_change: "การชำระเงินต้นและการกู้ใหม่ในวันนั้น"
+          net_value_change: "การเปลี่ยนแปลงมูลค่าทั้งหมด รวมการปรับปรุงและค่าเสื่อมราคา"
+          payments: "การชำระเงินเข้าบัตรในวันนั้น"
+          sells: "การขายคริปโตในวันนั้น"
+          start_balance: "ยอดคงเหลือของบัญชีตอนต้นวัน"
+          start_balance_credit: "ยอดค้างชำระตอนต้นวัน"
+          start_balance_crypto: "มูลค่าคริปโตที่ถือตอนต้นวัน"
+          start_balance_investment: "มูลค่าพอร์ตรวมตอนต้นวัน"
+          start_principal: "เงินต้นคงเหลือตอนต้นวัน"
+          start_value: "มูลค่าสินทรัพย์ตอนต้นวัน"
+      chart:
+        loan:
+          actual: "ยอดคงเหลือที่บันทึกไว้"
+          scheduled: "ตารางเดิม"
+          projected: "คาดการณ์จากวันนี้"
+          today: "วันนี้"
+          interactive_chart: "แผนภูมิแบบโต้ตอบ"
+          no_payoff: "ไม่หมดตามการชำระปัจจุบัน"
+          aria_description: "แผนภูมิยอดเงินกู้ ยอดคงเหลือที่บันทึกไว้ %{current_balance} กำหนดปิดบัญชีตามตารางเดิม %{scheduled_payoff_date} คาดว่าจะปิดบัญชีจากยอดคงเหลือวันนี้ %{projected_payoff_date}"
+          aria_extra_payoff: "คาดว่าจะปิดบัญชีเมื่อชำระเพิ่ม %{date}"
+          extra: "เมื่อชำระเพิ่ม"
+          aria_actual_history_starts: "ประวัติยอดคงเหลือที่บันทึกไว้เริ่มต้น %{date}"
+          aria_interest_share: "ในการชำระปีแรก ประมาณ %{first}% ของยอดที่ชำระเป็นดอกเบี้ย และในปีสุดท้ายประมาณ %{last}%"
+          aria_interest_share_overall: "จากการชำระทั้งหมด ประมาณ %{share}% ของยอดที่ชำระเป็นดอกเบี้ย"
+          aria_composition: "ทูลทิปของแต่ละงวดที่กำหนดแสดงการแบ่งเป็น %{principal} และ %{interest}"
+          interest_share: "สัดส่วนดอกเบี้ย"
+          principal_share: "สัดส่วนเงินต้น"
+          projected_payoff: "คาดว่าจะปิดบัญชี"
+          months_saved:
+            one: "เร็วกว่ากำหนด %{count} เดือน"
+            other: "เร็วกว่ากำหนด %{count} เดือน"
+          on_schedule: "ตามกำหนด"
+          interest_saved: "ดอกเบี้ยที่ประหยัดได้"
+          not_converged: "ตามการชำระปัจจุบัน ยอดนี้จะไม่หมดเมื่อครบกำหนดเดิม และจะยังค้างอยู่ %{balloon}"
+          projection_basis: "เปรียบเทียบยอดคงเหลือที่บันทึกไว้วันนี้กับยอดตามตารางในวันเดียวกัน การชำระก่อนวันที่กำหนดจะแสดงว่าล่วงหน้าจนถึงวันนั้น การชำระหลังกำหนดจะแสดงว่าล่าช้า"
+          legend: "ชุดข้อมูลแผนภูมิ"
+          since_start: "ตั้งแต่เริ่มกู้"
+        no_data_available: "ไม่มีข้อมูล"
+        title:
+          balance: "ยอดคงเหลือ"
+          cash_value: "มูลค่าเงินสด"
+          debt_balance: "ยอดหนี้"
+          estimated_property_value: "มูลค่าอสังหาริมทรัพย์โดยประมาณ"
+          estimated_vehicle_value: "มูลค่ายานพาหนะโดยประมาณ"
+          holdings_value: "มูลค่าสินทรัพย์ที่ถือ"
+          loan_remaining_balance: "ยอดคงเหลือ"
+          remaining_principal_balance: "เงินต้นคงเหลือ"
+          total_account_value: "มูลค่าบัญชีรวม"
+          total_gains: "กำไรรวม"
+        views:
+          cash: "เงินสด"
+          gains: "กำไร / ROI"
+          holdings: "สินทรัพย์ที่ถือ"
+          total_value: "มูลค่ารวม"
+        vs_available_history: "เทียบกับประวัติที่มี"
+      activity_date:
+        balance_tooltip: "ยอดคงเหลือสิ้นวัน หลังจากทุกรายการและการปรับปรุง"
+        no_balance_data: "ไม่มีข้อมูลยอดคงเหลือของวันนี้"
+        projected: "คาดการณ์"
+        projected_balance_tooltip: "ค่าประมาณ: ยอดคงเหลือปัจจุบันรวมรายการที่กำหนดไว้จนถึงวันนี้"
+  ds:
+    alert:
+      variants:
+        info: "ข้อมูล"
+        success: "สำเร็จ"
+        warning: "คำเตือน"
+        error: "ข้อผิดพลาด"
+        destructive: "ข้อผิดพลาด"
+    pill:
+      aria_label: "%{label}"
+      default_label: "ตัวอย่าง"
+    dialog:
+      close: "ปิด"
+    popover:
+      avatar_default_label: "เปิดเมนู"
+    tooltip:
+      trigger_label: "ข้อมูลเพิ่มเติม"
+    link:
+      opens_in_new_tab: "(เปิดในแท็บใหม่)"
+    icon_picker:
+      no_matching_icons: "ไม่พบไอคอนที่ตรงกัน"
+      search_placeholder: "ค้นหาไอคอน..."
+  provider_sync_summary:
+    title: "สรุปการซิงค์"
+    last_sync: "ซิงค์ล่าสุด: %{time_ago} ที่แล้ว"
+    accounts:
+      title: "บัญชี"
+      total: "ทั้งหมด: %{count}"
+      linked: "เชื่อมแล้ว: %{count}"
+      unlinked: "ยังไม่เชื่อม: %{count}"
+      institutions: "สถาบัน: %{count}"
+    transactions:
+      title: "รายการ"
+      seen: "พบ: %{count}"
+      imported: "นำเข้า: %{count}"
+      updated: "อัปเดต: %{count}"
+      skipped: "ข้าม: %{count}"
+      fetching: "กำลังดึงข้อมูลจากโบรกเกอร์..."
+      protected:
+        one: "ป้องกัน %{count} รายการไว้ (ไม่ถูกเขียนทับ)"
+        other: "ป้องกัน %{count} รายการไว้ (ไม่ถูกเขียนทับ)"
+      view_protected: "ดูรายการที่ป้องกันไว้"
+    skip_reasons:
+      excluded: "ไม่รวม"
+      user_modified: "ผู้ใช้แก้ไข"
+      import_locked: "นำเข้า CSV"
+      protected: "ป้องกันไว้"
+    holdings:
+      title: "สินทรัพย์ที่ถือ"
+      found: "พบ: %{count}"
+      processed: "ประมวลผลแล้ว: %{count}"
+    trades:
+      title: "การซื้อขาย"
+      imported: "นำเข้า: %{count}"
+      skipped: "ข้าม: %{count}"
+      fetching: "กำลังดึงกิจกรรมจากโบรกเกอร์..."
+    health:
+      title: "สถานะ"
+      view_error_details: "ดูรายละเอียดข้อผิดพลาด"
+      rate_limited: "ถูกจำกัดอัตรา %{time_ago}"
+      recently: "เมื่อสักครู่"
+      errors: "ข้อผิดพลาด: %{count}"
+      pending_reconciled:
+        one: "กระทบยอดรายการรอดำเนินการที่ซ้ำกัน %{count} รายการแล้ว"
+        other: "กระทบยอดรายการรอดำเนินการที่ซ้ำกัน %{count} รายการแล้ว"
+      view_reconciled: "ดูรายการที่กระทบยอดแล้ว"
+      duplicate_suggestions:
+        one: "มี %{count} รายการที่อาจซ้ำและต้องตรวจสอบ"
+        other: "มี %{count} รายการที่อาจซ้ำและต้องตรวจสอบ"
+      view_duplicate_suggestions: "ดูรายการที่อาจซ้ำ"
+      stale_pending:
+        one: "มี %{count} รายการรอดำเนินการที่ค้างนาน (ไม่รวมในงบประมาณ)"
+        other: "มี %{count} รายการรอดำเนินการที่ค้างนาน (ไม่รวมในงบประมาณ)"
+      view_stale_pending: "ดูบัญชีที่ได้รับผลกระทบ"
+      stale_pending_count:
+        one: "%{count} รายการ"
+        other: "%{count} รายการ"
+      stale_unmatched:
+        one: "มี %{count} รายการรอดำเนินการที่ต้องตรวจสอบด้วยตนเอง"
+        other: "มี %{count} รายการรอดำเนินการที่ต้องตรวจสอบด้วยตนเอง"
+      view_stale_unmatched: "ดูรายการที่ต้องตรวจสอบ"
+      stale_unmatched_count:
+        one: "%{count} รายการ"
+        other: "%{count} รายการ"
+      data_warnings: "คำเตือนข้อมูล: %{count}"
+      notices: "ประกาศ: %{count}"
+      view_data_quality: "ดูรายละเอียดคุณภาพข้อมูล"

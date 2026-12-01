@@ -1,0 +1,52 @@
+<%= render DS::Dialog.new(width: "lg") do |dialog| %>
+  <% dialog.with_header(title: t(".title"), subtitle: t(".subtitle")) %>
+  <% dialog.with_body do %>
+    <%= render "shared/form_errors", model: @house_plan if @house_plan.errors.any? %>
+
+    <%= styled_form_with model: @house_plan, url: house_plan_path, method: :patch, class: "space-y-4" do |f| %>
+      <fieldset>
+        <legend class="text-sm font-medium text-primary"><%= t(".savings_accounts") %></legend>
+        <p class="text-xs text-secondary mb-2"><%= t(".savings_accounts_hint") %></p>
+
+        <%# An empty entry keeps the param present, so unticking every account clears the list. %>
+        <%= hidden_field_tag "house_plan[savings_account_ids][]", "", id: nil %>
+        <% if @savings_accounts.empty? %>
+          <p class="text-sm text-secondary"><%= t(".no_accounts") %></p>
+        <% else %>
+          <div class="space-y-1 max-h-48 overflow-y-auto">
+            <% @savings_accounts.each do |account| %>
+              <label class="flex items-center gap-3 cursor-pointer py-1">
+                <%= check_box_tag "house_plan[savings_account_ids][]", account.id, @house_plan.savings_account_ids.include?(account.id),
+                                  id: "house_plan_savings_account_ids_#{account.id}", class: "checkbox checkbox--light shrink-0" %>
+                <span class="text-sm text-primary truncate"><%= account.name %></span>
+              </label>
+            <% end %>
+          </div>
+        <% end %>
+      </fieldset>
+
+      <div class="grid grid-cols-2 gap-4">
+        <%= f.month_field :start_month, label: t(".start_month"), value: HousePlan::Month.param(@house_plan.start_month), required: true,
+                          help_text: plan_month_label(@house_plan.start_month) %>
+        <%= f.number_field :starting_cash, label: t(".starting_cash"), min: 0, step: "0.01", required: true %>
+        <%= f.number_field :gross_income, label: t(".gross_income"), min: 0, step: "0.01", required: true %>
+        <%= f.number_field :net_income, label: t(".net_income"), min: 0, step: "0.01", required: true %>
+        <%= f.number_field :comfort_pct, label: t(".comfort_pct"), min: 0, max: 100, step: "0.01", required: true %>
+        <%= f.number_field :emergency_months, label: t(".emergency_months"), min: 0, step: 1, required: true %>
+        <%= f.number_field :bank_dsr_min_pct, label: t(".bank_dsr_min"), min: 0, max: 100, step: "0.01", required: true %>
+        <%= f.number_field :bank_dsr_max_pct, label: t(".bank_dsr_max"), min: 0, max: 100, step: "0.01", required: true %>
+        <div class="col-span-2">
+          <%= f.number_field :living_expense, label: t(".living_expense"), min: 0, step: "0.01", required: true, help_text: t(".living_expense_hint") %>
+        </div>
+        <%= f.month_field :gov_measure_end, label: t(".gov_measure_end"), value: HousePlan::Month.param(@house_plan.gov_measure_end),
+                          help_text: @house_plan.gov_measure_end ? plan_month_label(@house_plan.gov_measure_end) : t(".gov_measure_end_hint") %>
+        <%= f.number_field :horizon_months, label: t(".horizon_months"), min: 1, max: HousePlan::MAX_HORIZON_MONTHS, step: 1, required: true %>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <%= render DS::Button.new(text: t("house_plans.cancel"), variant: :secondary, type: :button, data: { action: "DS--dialog#close" }) %>
+        <%= render DS::Button.new(text: t("house_plans.save"), type: :submit) %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,40 @@
+<%# locals: (plan:, projection:, actual_balances:, manual_actuals:) %>
+<% months = projection.rows.map(&:month).select { |month| month <= Date.current.beginning_of_month }.reverse %>
+<%= render DS::Card.new do %>
+  <h2 class="text-sm font-medium text-primary"><%= t(".title") %></h2>
+  <p class="text-xs text-secondary mb-3"><%= t(".description") %></p>
+
+  <% if months.empty? %>
+    <p class="text-sm text-secondary"><%= t(".empty") %></p>
+  <% else %>
+    <%= render DS::Table.new(rows: months, inset: true, label: t(".title")) do |table| %>
+      <% table.with_column(t(".month")) { |month| tag.span(plan_month_label(month), class: "font-medium text-primary") } %>
+      <% table.with_column(t(".plan"), numeric: true, class: "privacy-sensitive") { |month| plan_money(plan, projection.row_for(month).balance) } %>
+      <% table.with_column(t(".actual")) do |month| %>
+        <% manual = manual_actuals[month] %>
+        <%# An empty field shows the balance read from the accounts as its
+            placeholder; typing overrides it and clearing it goes back. %>
+        <% auto = actual_balances[month] unless manual %>
+        <%= styled_form_with url: house_plan_actual_path(month: HousePlan::Month.param(month)), method: :patch, scope: :house_plan_actual,
+                             class: "flex items-center gap-2",
+                             data: { controller: "auto-submit-form", auto_submit_form_trigger_event_value: "change" } do |f| %>
+          <%= f.number_field :balance, value: manual&.balance, placeholder: auto && auto.round.to_s, step: "0.01", label: false,
+                             disabled: Current.user.guest?, aria: { label: t(".actual_for", month: plan_month_label(month)) },
+                             data: { auto_submit_form_target: "auto" } %>
+          <% if auto %>
+            <span class="text-xs font-medium uppercase tracking-wide text-secondary"><%= t(".auto") %></span>
+          <% end %>
+        <% end %>
+      <% end %>
+      <% table.with_column(t(".difference"), numeric: true, class: "privacy-sensitive") do |month| %>
+        <% actual = actual_balances[month] %>
+        <% if actual.nil? %>
+          —
+        <% else %>
+          <% difference = actual - projection.row_for(month).balance %>
+          <span class="<%= difference >= 0 ? "text-success" : "text-destructive" %>"><%= plan_signed_money(plan, difference) %></span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

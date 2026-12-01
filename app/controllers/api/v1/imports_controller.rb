@@ -78,6 +78,15 @@ class Api::V1::ImportsController < Api::V1::BaseController
       }, status: :unprocessable_entity
     end
 
+    # A Thai statement import reads a bank PDF for one account, not CSV, and
+    # is likewise only created in the web app.
+    if type == "ThaiStatementImport"
+      return render json: {
+        error: "unsupported_type",
+        message: "Thai statement imports read a bank PDF for one account. Use the import flow in the web app."
+      }, status: :unprocessable_entity
+    end
+
     # 2. Build the import object with permitted config attributes
     @import = family.imports.build(import_config_params.merge(type: type))
 

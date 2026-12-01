@@ -1,0 +1,39 @@
+---
+th:
+  thai_statement_import:
+    option_label: statement ธนาคารไทย (PDF)
+    uploaded:
+      one: อ่านได้ %{count} รายการจาก statement กรุณาตรวจสอบด้านล่าง
+      other: อ่านได้ %{count} รายการจาก statement กรุณาตรวจสอบด้านล่าง
+    banks:
+      kasikorn: ธนาคารกสิกรไทย (KBank)
+      krungthai: ธนาคารกรุงไทย (KTB)
+    upload:
+      title: นำเข้า statement ธนาคารไทย
+      description: อัปโหลดไฟล์ PDF statement ของธนาคารกสิกรไทย (KBank) หรือกรุงไทย (KTB) ระบบจะอ่านรายการจากไฟล์และแสดงให้ตรวจสอบก่อนนำเข้าจริง
+      account_label: นำเข้าไปยังบัญชี
+      account_placeholder: เลือกบัญชี THB
+      browse: เลือกไฟล์
+      file_prompt: ที่เป็น PDF statement
+      file_hint: รองรับเฉพาะไฟล์ PDF ไม่รองรับ statement ที่ตั้งรหัสผ่านไว้
+      submit: อ่าน statement
+      no_thb_accounts: statement ของธนาคารไทยเป็นสกุลเงินบาท กรุณาเพิ่มบัญชี THB ก่อน แล้วกลับมานำเข้า statement อีกครั้ง
+    errors:
+      file_required: กรุณาเลือกไฟล์ PDF statement ที่จะอัปโหลด
+      account_required: กรุณาเลือกบัญชีที่จะนำเข้า
+      encrypted_pdf: ไฟล์ PDF นี้ตั้งรหัสผ่านไว้ กรุณาปลดรหัสผ่านแล้วอัปโหลดอีกครั้ง
+      unreadable_pdf: ไม่สามารถอ่านไฟล์นี้เป็น PDF ได้
+      unsupported_bank: ไฟล์นี้ไม่ใช่ statement ของธนาคารกสิกรไทยหรือกรุงไทย ระบบรองรับเฉพาะสองธนาคารนี้
+      no_transactions: ไม่พบรายการใน statement นี้
+      currency_mismatch: statement ของธนาคารไทยเป็นสกุลเงินบาท (THB) จึงนำเข้าได้เฉพาะบัญชี THB เท่านั้น
+    review:
+      summary:
+        one: "statement %{bank}: จะนำเข้า %{count} รายการไปยัง %{account}"
+        other: "statement %{bank}: จะนำเข้า %{count} รายการไปยัง %{account}"
+      warnings_title: โปรดตรวจสอบสิ่งเหล่านี้ก่อนนำเข้า
+    warnings:
+      unsupported_bank: ไม่รู้จักรูปแบบ statement นี้ รองรับเฉพาะธนาคารกรุงไทยและกสิกรไทย
+      no_layout: ตรวจไม่พบโครงสร้างคอลัมน์ของ statement %{bank} นี้
+      no_transactions: ไม่พบรายการใน statement %{bank} นี้
+      balance_mismatch: "แถว %{date}: ยอดคงเหลือ %{balance} ไม่ตรงกับยอดสะสมที่คำนวณได้ %{expected}"
+      invalid_date: "แถว %{date}: วันที่ไม่ถูกต้อง จึงข้ามแถวนี้"

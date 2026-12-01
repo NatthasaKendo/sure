@@ -1,0 +1,29 @@
+---
+th:
+  models:
+    category:
+      uncategorized: "ไม่มีหมวดหมู่"
+      other_investments: "การลงทุนอื่นๆ"
+      investment_contributions: "เงินลงทุนเพิ่ม"
+      defaults:
+        income: "รายรับ"
+        food_and_drink: "อาหารและเครื่องดื่ม"
+        groceries: "ของใช้ในครัวเรือน"
+        shopping: "ช้อปปิ้ง"
+        transportation: "การเดินทาง"
+        travel: "ท่องเที่ยว"
+        entertainment: "ความบันเทิง"
+        healthcare: "สุขภาพ"
+        personal_care: "ดูแลตัวเอง"
+        home_improvement: "ปรับปรุงบ้าน"
+        mortgage_rent: "ผ่อนบ้าน / ค่าเช่า"
+        utilities: "ค่าสาธารณูปโภค"
+        subscriptions: "ค่าสมาชิก"
+        insurance: "ประกัน"
+        sports_and_fitness: "กีฬาและฟิตเนส"
+        gifts_and_donations: "ของขวัญและการบริจาค"
+        taxes: "ภาษี"
+        loan_payments: "ผ่อนชำระเงินกู้"
+        services: "ค่าบริการ"
+        fees: "ค่าธรรมเนียม"
+        savings_and_investments: "เงินออมและการลงทุน"

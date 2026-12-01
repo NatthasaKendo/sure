@@ -11,6 +11,8 @@ class Import::ConfigurationsController < ApplicationController
     # PDF imports are auto-configured from AI extraction, skip to clean step
     redirect_to import_clean_path(@import) and return if @import.is_a?(PdfImport)
     redirect_to import_qif_category_selection_path(@import) and return if @import.is_a?(QifImport)
+    # Statement rows come from the PDF in a fixed layout; there are no columns to map.
+    redirect_to(@import.uploaded? ? import_clean_path(@import) : import_upload_path(@import)) and return if @import.is_a?(ThaiStatementImport)
     return unless @import.is_a?(MonarchImport)
 
     redirect_to import_upload_path(@import) and return unless @import.uploaded?

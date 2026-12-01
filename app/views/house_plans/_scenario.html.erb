@@ -1,0 +1,66 @@
+<%# locals: (plan:, evaluation:, color:) %>
+<% scenario = evaluation.scenario %>
+<%# The scenario's accent color is data (it matches its reference line), so it is
+    passed as an inline style rather than a design token. %>
+<%= render DS::Card.new(class: "gap-3 border-t-4", style: "border-top-color: #{color}") do %>
+  <div class="flex items-start justify-between gap-2">
+    <div class="min-w-0">
+      <h3 class="font-medium text-primary truncate"><%= scenario.name %></h3>
+      <p class="text-xs text-secondary"><%= plan_month_label(scenario.purchase_month) %> · <%= plan_money(plan, scenario.house_price) %></p>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <%= render DS::Pill.new(label: t("house_plans.scenario.status.#{evaluation.status}"), tone: HousePlansHelper::STATUS_TONES.fetch(evaluation.status), marker: false, size: :sm) %>
+      <% unless Current.user.guest? %>
+        <%= render DS::Link.new(variant: :icon, icon: "pencil", size: :sm, href: edit_house_plan_scenario_path(scenario), frame: :modal, title: t("house_plans.scenario.edit"), aria_label: t("house_plans.scenario.edit")) %>
+        <%= render DS::Button.new(variant: :icon, icon: "trash-2", size: :sm, href: house_plan_scenario_path(scenario), method: :delete,
+                                  confirm: t("house_plans.scenario.delete_confirm"), title: t("house_plans.scenario.delete"), aria_label: t("house_plans.scenario.delete")) %>
+      <% end %>
+    </div>
+  </div>
+
+  <dl class="divide-y divide-primary">
+    <div class="pb-2 space-y-1">
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.loan_amount"), value: "#{plan_money(plan, evaluation.loan)} (#{scenario.annual_rate.to_f}% · #{t("house_plans.scenario.years", count: scenario.years)})", align: :center) %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.monthly_payment"),
+                                   value: "#{plan_money(plan, evaluation.payment)} (#{t("house_plans.scenario.pct_of_net", pct: evaluation.payment_pct_of_net.round)} · #{t("house_plans.scenario.pct_of_gross", pct: evaluation.payment_pct_of_gross.round)})",
+                                   value_class: evaluation.payment_pct_of_net > plan.comfort_pct ? "text-warning" : nil, align: :center) %>
+    </div>
+
+    <div class="py-2 space-y-1">
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.down_payment"), value: plan_money(plan, scenario.down_payment), align: :center) %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.other_costs"), value: plan_money(plan, scenario.other_costs), align: :center) %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.fees"),
+                                   value: "#{plan_money(plan, evaluation.fees)} (#{t(evaluation.fees_reduced? ? "house_plans.scenario.fees_reduced" : "house_plans.scenario.fees_normal")})", align: :center) %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.cash_needed"), value: plan_money(plan, evaluation.cash_needed), align: :center) %>
+    </div>
+
+    <div class="py-2 space-y-1">
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.projected_cash"),
+                                   value: evaluation.cash_available.nil? ? t("house_plans.scenario.out_of_range") : plan_money(plan, evaluation.cash_available), align: :center) %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.cash_left"),
+                                   value: evaluation.cash_left.nil? ? "—" : "#{plan_money(plan, evaluation.cash_left)} (#{t("house_plans.scenario.reserve", amount: plan_money(plan, evaluation.emergency_reserve))})",
+                                   value_class: if evaluation.cash_left.nil? || evaluation.cash_left.negative? then "text-destructive"
+                                                elsif evaluation.cash_left < evaluation.emergency_reserve then "text-warning"
+                                                else "text-success" end,
+                                   align: :center) %>
+      <% ready_month = evaluation.ready_month %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.ready_by"),
+                                   value: ready_month ? plan_month_label(ready_month) : t("house_plans.scenario.not_reachable"),
+                                   value_class: ready_month && ready_month <= scenario.purchase_month ? "text-success" : "text-warning", align: :center) %>
+    </div>
+
+    <div class="pt-2">
+      <% min_surplus = evaluation.min_surplus %>
+      <%= render DS::DetailRow.new(label: t("house_plans.scenario.monthly_leftover"),
+                                   value: if min_surplus.nil? then "—"
+                                          elsif min_surplus == evaluation.max_surplus then plan_money(plan, min_surplus)
+                                          else "#{plan_money(plan, min_surplus)} – #{plan_money(plan, evaluation.max_surplus)}" end,
+                                   value_class: if min_surplus.nil? then nil
+                                                elsif min_surplus.negative? then "text-destructive"
+                                                elsif min_surplus < HousePlan::ScenarioEvaluation::TIGHT_SURPLUS then "text-warning"
+                                                else "text-success" end,
+                                   align: :center) %>
+      <p class="text-xs text-secondary text-right"><%= t("house_plans.scenario.extra_monthly", amount: plan_money(plan, scenario.extra_monthly)) %></p>
+    </div>
+  </dl>
+<% end %>

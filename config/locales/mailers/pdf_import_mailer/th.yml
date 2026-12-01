@@ -1,0 +1,5 @@
+---
+th:
+  pdf_import_mailer:
+    next_steps:
+      subject: "วิเคราะห์เอกสาร PDF ของคุณแล้ว - %{product_name}"

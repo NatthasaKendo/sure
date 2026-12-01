@@ -1,0 +1,12 @@
+---
+th:
+  activerecord:
+    attributes:
+      property:
+        cost_tag: "แท็กต้นทุน"
+    errors:
+      models:
+        property:
+          attributes:
+            cost_tag:
+              other_family: "ต้องเป็นหนึ่งในแท็กของคุณเอง"

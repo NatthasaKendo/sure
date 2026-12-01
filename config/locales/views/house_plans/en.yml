@@ -1,0 +1,186 @@
+---
+en:
+  house_plans:
+    title: House plan
+    nav: House plan
+    cancel: Cancel
+    save: Save
+    month_label: "%{month} %{year}"
+    kinds:
+      income: Income
+      expense: Expense
+      lump_sum: Lump sum in
+    show:
+      title: House plan
+      subtitle: Savings plan and home purchase scenarios
+      settings: Plan settings
+      over_plan:
+        title: Running behind plan
+        message: Real spending and income on linked items is %{amount} a month worse than planned. The projection still uses the planned amounts. Use "Use actual" on an item to adopt the real figure.
+    edit:
+      title: Plan settings
+      subtitle: The assumptions behind the projection
+      savings_accounts: House savings accounts
+      savings_accounts_hint: Their month-end balances fill the actual log automatically
+      no_accounts: There are no accounts to link yet.
+      start_month: Plan start month
+      starting_cash: Savings you already have
+      gross_income: Gross salary
+      net_income: Net income
+      comfort_pct: Comfortable payment (% of net)
+      emergency_months: Emergency reserve (months)
+      bank_dsr_min: Bank DSR min (% of gross)
+      bank_dsr_max: Bank DSR max (% of gross)
+      living_expense: Monthly living cost
+      living_expense_hint: Card and daily spending, excluding savings-type items
+      gov_measure_end: Gov. fee measure ends
+      gov_measure_end_hint: Leave empty if no measure applies
+      horizon_months: Projection length (months)
+    update:
+      success: Plan settings saved.
+    stats:
+      label: Plan summary
+      saving_this_month: Saving this month
+      projected_cash: Projected cash
+      end_of_month: End of %{month}
+      actual_vs_plan: Actual vs plan
+      no_actual_yet: No actual recorded yet
+      comfortable_loan: Comfortable loan
+      payment_up_to: Payment up to %{amount} a month
+    projection_chart:
+      title: Cash projection
+      description: Planned cash balance, month by month
+      empty: The projection needs at least two months.
+    scenarios:
+      title: Purchase scenarios
+      add: Add scenario
+      empty: No scenarios yet. Add one to see whether a purchase fits the plan.
+    scenario:
+      status:
+        ok: Comfortable
+        tight: Tight
+        short: Not enough
+      edit: Edit scenario
+      delete: Delete scenario
+      delete_confirm: Delete this scenario?
+      loan_amount: Loan
+      years:
+        one: "%{count} yr"
+        other: "%{count} yrs"
+      monthly_payment: Monthly payment
+      pct_of_net: "%{pct}% of net"
+      pct_of_gross: "%{pct}% of gross"
+      down_payment: Down payment
+      other_costs: Other upfront costs
+      fees: Transfer + mortgage fees
+      fees_reduced: gov. measure 0.01%
+      fees_normal: est. 1% + 1%
+      cash_needed: Cash needed
+      projected_cash: Projected cash
+      out_of_range: Outside projection range
+      cash_left: Left after purchase
+      reserve: "reserve %{amount}"
+      ready_by: Cash + reserve ready by
+      not_reachable: Not within projection
+      monthly_leftover: Left per month after payment
+      extra_monthly: "Extra monthly costs: %{amount}"
+    timeline:
+      title: Timeline
+      description: Periods where your monthly saving changes
+      per_month: "%{amount} a month"
+      lump_sum: Lump sum
+      balance_at_end: Balance at end
+    calculator:
+      title: Loan calculator
+      description: How much you can borrow at a given rate
+      interest_rate: Interest (%/yr)
+      loan_years: Term (years)
+      house_price: House price
+      down_payment: Down payment
+      loan_amount: Loan
+      monthly_payment: Monthly payment
+      pct_of_net: "%{pct}% of net"
+      per_million: Payment per 1M loan
+      comfort_level: "Comfortable (%{pct}% of net)"
+      payment_up_to: "payment up to %{amount} a month"
+      bank_ceiling: "Bank ceiling (DSR %{min}-%{max}% of gross)"
+    items:
+      title: Income and expenses
+      description: Recurring items with an optional end month, plus lump sums
+      add: Add item
+      empty: No items yet. Add your income, savings and expenses to build the projection.
+      name: Name
+      kind: Type
+      amount: Amount
+      actual: Actual (3-mo avg)
+      start_month: Start month
+      end_month: End month
+      ongoing: Ongoing
+      notes: Notes
+      actions: Actions
+      edit: Edit item
+      delete: Delete item
+      delete_confirm: Delete this item?
+    item_actual:
+      no_linked_data: No data
+      this_month: "this month so far %{amount}"
+      use_actual: Use actual
+      use_actual_confirm: "Set \"%{name}\" to %{amount} a month in the plan?"
+    actual_log:
+      title: Actual savings log
+      description: Month-end balances of your savings accounts. Type a figure to override one.
+      empty: The plan has not started yet.
+      month: Month
+      plan: Plan
+      actual: Actual
+      difference: Diff
+      actual_for: "Actual balance for %{month}"
+      auto: auto
+    tasks:
+      title: Checklist
+      add_placeholder: Add a task
+      add: Add
+      remove: Remove task
+  house_plan_items:
+    new:
+      title: New item
+    edit:
+      title: Edit item
+    create:
+      success: Item added.
+    update:
+      success: Item updated.
+    destroy:
+      success: Item deleted.
+    form:
+      name: Name
+      kind: Type
+      amount: Amount
+      start_month: Start month (month received for a lump sum)
+      end_month: End month (optional)
+      ongoing: Ongoing
+      notes: Notes
+      categories: Compare with categories (optional)
+      categories_hint: Real transactions in these categories are compared with this item.
+  house_plan_scenarios:
+    new:
+      title: New scenario
+    edit:
+      title: Edit scenario
+    create:
+      success: Scenario added.
+    update:
+      success: Scenario updated.
+    destroy:
+      success: Scenario deleted.
+    form:
+      name: Scenario name
+      purchase_month: Purchase month
+      house_price: House price
+      down_payment: Down payment
+      annual_rate: Interest (%/yr)
+      years: Term (years)
+      other_costs: Other upfront costs
+      other_costs_hint: Booking, fire insurance, common fees, furniture
+      extra_monthly: Extra monthly costs after moving in
+      extra_monthly_hint: Water, power, common fee, internet

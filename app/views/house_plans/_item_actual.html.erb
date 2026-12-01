@@ -1,0 +1,23 @@
+<%# locals: (plan:, item:, item_actuals:) %>
+<% actual = item_actuals.for(item) %>
+<% if actual.nil? %>
+  <span class="text-secondary">—</span>
+<% else %>
+  <% shortfall = item_actuals.shortfall(item) %>
+  <%# Only gaps over 5% of the planned amount are flagged. %>
+  <% behind = shortfall && shortfall > item.amount * 0.05 %>
+  <div class="flex flex-col items-end">
+    <% if actual.average.nil? %>
+      <span class="text-secondary"><%= t(".no_linked_data") %></span>
+    <% else %>
+      <span class="font-medium <%= behind ? "text-warning" : "text-success" %>"><%= plan_money(plan, actual.average) %></span>
+    <% end %>
+    <span class="text-xs text-secondary"><%= t(".this_month", amount: plan_money(plan, actual.this_month)) %></span>
+    <% if actual.average && actual.average.round != item.amount && !Current.user.guest? %>
+      <%= button_to t(".use_actual"), house_plan_item_path(item), method: :patch,
+                    params: { house_plan_item: { amount: actual.average.round } },
+                    form: { data: { turbo_confirm: t(".use_actual_confirm", name: item.name, amount: plan_money(plan, actual.average.round)) } },
+                    class: "text-xs font-medium text-link hover:underline" %>
+    <% end %>
+  </div>
+<% end %>
