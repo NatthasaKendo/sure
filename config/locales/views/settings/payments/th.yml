@@ -1,0 +1,24 @@
+---
+th:
+  settings:
+    payments:
+      show:
+        page_title: "การชำระเงิน"
+        subscription_subtitle: "อัปเดตรายละเอียดบัตรเครดิตของคุณ"
+        subscription_title: "จัดการการสนับสนุน"
+        currently_on_plan: "ปัจจุบันอยู่ในแพ็กเกจ"
+        trialing: "ปัจจุบันใช้เดโมเปิดของ %{product_name}"
+        trial_days_left:
+          one: "ข้อมูลจะถูกลบใน %{count} วัน"
+          other: "ข้อมูลจะถูกลบใน %{count} วัน"
+        not_contributing_prefix: "ขณะนี้คุณ"
+        not_contributing_emphasis: "ยังไม่ได้สนับสนุน"
+        contributions_note: "การสนับสนุน %{product_name} จะแสดงที่นี่"
+        manage: "จัดการ"
+        choose_level: "เลือกระดับ"
+        payment_via_stripe: "ชำระเงินผ่าน Stripe"
+  views:
+    settings:
+      payments:
+        renewal: "การสนับสนุนของคุณจะต่อเนื่องในวันที่ %{date}"
+        cancellation: "การสนับสนุนของคุณจะสิ้นสุดในวันที่ %{date}"

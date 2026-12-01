@@ -1,0 +1,288 @@
+---
+th:
+  account:
+    entries:
+      destroy:
+        success: "ลบรายการเรียบร้อยแล้ว"
+        part_transferred: "ส่วนหนึ่งของรายการที่แยกนี้ถูกเชื่อมเป็นการโอนเงิน กรุณายกเลิกการโอนนั้นก่อนลบรายการ"
+  accounts:
+    reconciliation_indicator:
+      matched: "กระทบยอดทุกรายการแล้ว"
+      needs_attention: "มีรายการที่ต้องกระทบยอด"
+    not_authorized: "คุณไม่มีสิทธิ์จัดการบัญชีนี้"
+    reconcile_all:
+      success:
+        one: "ทำเครื่องหมาย %{count} รายการเป็น%{status}แล้ว"
+        other: "ทำเครื่องหมาย %{count} รายการเป็น%{status}แล้ว"
+      invalid_status: "เลือกสถานะการกระทบยอดที่ถูกต้อง"
+      not_manual_account: "การกระทบยอดแบบกลุ่มใช้ได้เฉพาะบัญชีที่กรอกข้อมูลเอง"
+    scheduled_balance_tooltip:
+      description: "ยอดคงเหลือของคุณเมื่อรายการที่กำหนดไว้ทั้งหมดถูกบันทึกแล้ว"
+      current: "ยอดคงเหลือปัจจุบัน"
+      scheduled: "ที่กำหนดไว้"
+      projected: "ยอดคงเหลือที่คาดการณ์"
+    account:
+      complete_setup: "ตั้งค่าให้เสร็จ"
+      edit: "แก้ไข"
+      link_lunchflow: "เชื่อมกับ Lunch Flow"
+      link_provider: "เชื่อมกับผู้ให้บริการ"
+      unlink_provider: "ยกเลิกการเชื่อมกับผู้ให้บริการ"
+      change_simplefin_account: "เปลี่ยนบัญชี SimpleFIN"
+      troubleshoot: "แก้ไขปัญหา"
+      enable: "เปิดใช้งานบัญชี"
+      disable: "ปิดใช้งานบัญชี"
+      exclude_from_reports: "ไม่รวมในรายงานทั้งหมด"
+      include_in_reports: "รวมในรายงาน"
+      excluded_from_reports_indicator: "ไม่รวมในรายงาน"
+      set_default: "ตั้งเป็นค่าเริ่มต้น"
+      remove_default: "ยกเลิกค่าเริ่มต้น"
+      default_label: "ค่าเริ่มต้น"
+      delete: "ลบบัญชี"
+      sharing: "การแชร์"
+    chart:
+      data_not_available: "ไม่มีข้อมูลในช่วงเวลาที่เลือก"
+    create:
+      success: "สร้างบัญชี%{type}แล้ว"
+    logo_caption:
+      appstore: "จาก App Store"
+      brandfetch: "จาก Brandfetch"
+      duckduckgo: "จาก DuckDuckGo"
+      google: "จาก Google"
+      googleplay: "จาก Google Play"
+      none: "ยังไม่มีไอคอน"
+      rustore: "จาก RuStore"
+      uploaded: "คุณอัปโหลดเอง"
+      yandex: "จาก Yandex"
+    logo_field:
+      current: "ปัจจุบัน"
+      domain_needed: "กรอกโดเมนของสถาบัน เช่น kasikornbank.com เพื่อเลือกไอคอน"
+      empty: "ไม่พบไอคอนสำหรับโดเมนนี้ อัปโหลดไอคอนของคุณเองด้านล่าง"
+      pick: "เลือกไอคอน"
+      pending: "จะใช้เมื่อคุณบันทึก"
+      remove: "ลบ"
+      removal: "จะถูกลบเมื่อคุณบันทึก และจะกลับไปใช้ไอคอนอัตโนมัติ"
+      searching: "กำลังค้นหา…"
+    logo_options:
+      size: "%{size} px"
+      sources:
+        appstore: "App Store"
+        brandfetch: "Brandfetch"
+        duckduckgo: "DuckDuckGo"
+        google: "Google"
+        googleplay: "Google Play"
+        rustore: "RuStore"
+        yandex: "Yandex"
+      stored: "ไอคอนที่บันทึกไว้"
+    set_default:
+      depository_only: "ตั้งเป็นค่าเริ่มต้นได้เฉพาะบัญชีเงินสดและบัตรเครดิต"
+    destroy:
+      success: "ตั้งเวลาลบบัญชี%{type}แล้ว"
+      cannot_delete_linked: "ไม่สามารถลบบัญชีที่เชื่อมอยู่ กรุณายกเลิกการเชื่อมก่อน"
+      failed: "ลบไม่สำเร็จ กรุณาลองใหม่ภายหลัง"
+    empty:
+      empty_message: "เพิ่มบัญชีโดยการเชื่อมต่อ นำเข้า หรือกรอกเอง"
+      new_account: "บัญชีใหม่"
+      no_accounts: "ยังไม่มีบัญชี"
+    form:
+      balance: "ยอดคงเหลือ ณ วันที่:"
+      opening_balance_date_label: "วันที่ยอดยกมา"
+      name_label: "ชื่อบัญชี"
+      name_placeholder: "ชื่อบัญชีตัวอย่าง"
+      additional_details: "รายละเอียดเพิ่มเติม"
+      institution_name_label: "ชื่อสถาบัน"
+      institution_name_placeholder: "เช่น ธนาคารกสิกรไทย"
+      institution_domain_label: "โดเมนของสถาบัน"
+      institution_domain_placeholder: "เช่น kasikornbank.com"
+      institution_domain_hint: "ใช้ค้นหาไอคอนของสถาบัน"
+      institution_domain_missing_logo_key_hint: "ใช้ค้นหาไอคอนของสถาบัน ไม่สามารถใช้โลโก้จาก Brandfetch ได้ เพราะยังไม่ได้ตั้งค่า Brandfetch client ID"
+      institution_domain_settings_link: "เพิ่มได้ในการตั้งค่าโฮสต์เอง"
+      logo_label: "ไอคอน"
+      logo_hint: "หรืออัปโหลดรูป PNG, JPEG, GIF, WebP หรือ ICO ขนาดไม่เกิน 1 MB รูปนี้จะแทนที่โลโก้จาก Brandfetch"
+      notes_label: "หมายเหตุ"
+      notes_placeholder: "เก็บข้อมูลเพิ่มเติม เช่น เลขที่บัญชี รหัสสาขา IBAN เลข routing ฯลฯ"
+      exclude_from_reports: "ไม่รวมในรายงานทั้งหมด"
+      enable_category_matcher_label: "เปิดการจับคู่หมวดหมู่"
+      enable_category_matcher_hint: "เมื่อเปิด ระบบจะใช้หมวดหมู่ที่ผู้ให้บริการแนะนำกับรายการที่นำเข้า ปิดเพื่อให้รายการใหม่ไม่มีหมวดหมู่"
+      cost_basis_method_label: "วิธีคิดต้นทุน"
+      cost_basis_method_hint: "วิธีจับคู่การขายกับหุ้นที่ซื้อมา การเปลี่ยนวิธีจะคำนวณกำไรที่รับรู้ในอดีตและต้นทุนเฉลี่ยของสิ่งที่คุณถืออยู่ใหม่ การขายหุ้นที่ไม่ทราบต้นทุนจะแสดงกำไรเป็นไม่ทราบ"
+      cost_basis_methods:
+        average: "ต้นทุนเฉลี่ย"
+        fifo: "เข้าก่อนออกก่อน (FIFO)"
+    index:
+      accounts: "บัญชี"
+      financekit_accounts:
+        title: "Apple Wallet"
+        description: "จัดการการเชื่อมต่อและซิงค์ Apple Wallet ในแอป Sure บน iOS"
+      cancel_sync: "ยกเลิกการซิงค์"
+      manual_accounts:
+        other_accounts: "บัญชีอื่นๆ"
+      new_account: "บัญชีใหม่"
+      sync: "ซิงค์ทั้งหมด"
+    sync_all:
+      syncing: "กำลังซิงค์บัญชี..."
+    new:
+      import_accounts: "นำเข้าบัญชี"
+      container:
+        select: "เลือก"
+        navigate: "เลื่อน"
+        close: "ปิด"
+        next: "ถัดไป"
+        previous: "ก่อนหน้า"
+      method_selector:
+        connected_entry: "เชื่อมบัญชี"
+        connected_entry_eu: "เชื่อมบัญชี EU"
+        link_with_provider: "เชื่อมกับ %{provider}"
+        lunchflow_entry: "เชื่อมบัญชี Lunch Flow"
+        manual_entry: "กรอกยอดคงเหลือของบัญชี"
+        title: "ต้องการเพิ่มด้วยวิธีใด?"
+      title: "ต้องการเพิ่มอะไร?"
+    health_status:
+      negative_positions:
+        detail: "%{name} (%{ticker}): ติดลบตั้งแต่ %{date} ต่ำสุด %{qty}"
+        hint: "อาจขาดรายการซื้อหรือโอนเข้า เพิ่มรายการนั้น หรือแก้ไขรายการซื้อขายที่ทำให้สถานะติดลบ"
+        link: "ตรวจสอบสินทรัพย์ที่ถือ"
+        message: "บางสถานะติดลบ"
+      sync_failed:
+        message: "การซิงค์ครั้งล่าสุดล้มเหลว"
+      sync_hint: "ตัวเลขที่แสดงอาจไม่เป็นปัจจุบัน ซิงค์อีกครั้งเพื่ออัปเดต"
+      sync_stale:
+        message: "การซิงค์ครั้งล่าสุดไม่เสร็จสมบูรณ์"
+    show:
+      limited_fx_history_warning: "ประวัติอัตราแลกเปลี่ยนมีตั้งแต่ %{date} เป็นต้นไปเท่านั้น รายการก่อนวันที่นี้ใช้การแปลงสกุลเงินโดยประมาณ ซึ่งเกิดขึ้นได้เมื่อผู้ให้บริการอัตราแลกเปลี่ยนมีข้อมูลย้อนหลังจำกัด"
+      tabs:
+        activity: "กิจกรรม"
+        extra_repayments: "ชำระเพิ่ม"
+        holdings: "สินทรัพย์ที่ถือ"
+        overview: "ภาพรวม"
+        schedule: "ตารางผ่อน"
+        statements: "สเตทเมนต์"
+      activity:
+        amount: "จำนวนเงิน"
+        balance: "ยอดคงเหลือ"
+        date: "วันที่"
+        entries: "รายการ"
+        entry: "รายการ"
+        filter: "กรอง"
+        new: "ใหม่"
+        new_activity: "กิจกรรมใหม่"
+        new_balance: "ยอดคงเหลือใหม่"
+        new_trade: "การซื้อขายใหม่"
+        new_transaction: "รายการใหม่"
+        new_transfer: "โอนเงินใหม่"
+        no_entries: "ไม่พบรายการ"
+        search:
+          placeholder: "ค้นหารายการตามชื่อ"
+        search_placeholder: "ค้นหารายการตามชื่อ"
+        title: "กิจกรรม"
+      chart:
+        balance: "ยอดคงเหลือ"
+        owed: "ยอดที่ค้างชำระ"
+      header:
+        complete_setup: "ตั้งค่าให้เสร็จ"
+      menu:
+        confirm_accept: "ลบ \"%{name}\""
+        confirm_body_html: "<p>การลบบัญชีนี้จะลบประวัติมูลค่าของบัญชี ซึ่งส่งผลต่อหลายส่วนของบัญชีโดยรวมของคุณ และกระทบโดยตรงต่อการคำนวณมูลค่าสุทธิและกราฟของบัญชี</p><br /> <p>หลังจากลบแล้วจะไม่สามารถกู้คืนข้อมูลบัญชีได้ คุณต้องเพิ่มเป็นบัญชีใหม่</p>"
+        confirm_title: "ลบบัญชี?"
+        delete_account: "ลบบัญชี"
+        edit: "แก้ไข"
+        import: "นำเข้ารายการ"
+        import_trades: "นำเข้ารายการซื้อขาย"
+        import_transactions: "นำเข้ารายการ"
+        manage: "จัดการบัญชี"
+        reconcile_all:
+          cleared: "ทำเครื่องหมายทั้งหมดว่าเคลียร์แล้ว"
+          confirm_accept: "ทำเครื่องหมายทั้งหมดเป็น%{status}"
+          confirm_body: "การดำเนินการนี้จะเปลี่ยนสถานะการกระทบยอดของทุกรายการในบัญชีนี้ สเตทเมนต์ที่อัปโหลดไว้จะไม่เปลี่ยน"
+          confirm_title: "ทำเครื่องหมายทุกรายการเป็น%{status}?"
+          reconciled: "ทำเครื่องหมายทั้งหมดว่ากระทบยอดแล้ว"
+          unreconciled: "ทำเครื่องหมายทั้งหมดว่ายังไม่กระทบยอด"
+        sharing: "การแชร์"
+        statements: "สเตทเมนต์"
+        exclude_from_reports: "ไม่รวมในรายงานทั้งหมด"
+        include_in_reports: "รวมในรายงาน"
+    update:
+      success: "อัปเดตบัญชี%{type}แล้ว"
+      logo_not_applied: "บันทึกบัญชีแล้ว แต่ดาวน์โหลดไอคอนที่เลือกไม่ได้ ลองอีกครั้งหรืออัปโหลดไอคอนของคุณเอง"
+    sidebar:
+      missing_data: "ข้อมูลย้อนหลังไม่ครบ"
+      missing_data_description: "%{product} ใช้ผู้ให้บริการภายนอกเพื่อดึงอัตราแลกเปลี่ยนย้อนหลัง ราคาหลักทรัพย์ และอื่นๆ ข้อมูลนี้จำเป็นต่อการคำนวณยอดคงเหลือย้อนหลังของบัญชีให้ถูกต้อง"
+      configure_providers: "ตั้งค่าผู้ให้บริการของคุณที่นี่"
+      tabs:
+        all: "ทั้งหมด"
+        assets: "สินทรัพย์"
+        debts: "หนี้สิน"
+      new_asset: "สินทรัพย์ใหม่"
+      new_debt: "หนี้สินใหม่"
+      new_account: "บัญชีใหม่"
+      new_account_group: "%{account_group}ใหม่"
+      expand_all: "ขยายทั้งหมด"
+      collapse_all: "ย่อทั้งหมด"
+      reorder_account: "ย้าย %{account}"
+      reorder_hint: "ลากเพื่อจัดลำดับ หากใช้แป้นพิมพ์ ให้กด Enter แล้วใช้ปุ่มลูกศร"
+      sort_mode:
+        start: "จัดเรียงบัญชี"
+        hint: "ลากบัญชีที่ปุ่มจับเพื่อจัดลำดับ"
+        done: "เสร็จสิ้น"
+    types:
+      depository: "เงินสด"
+      investment: "การลงทุน"
+      crypto: "คริปโต"
+      property: "อสังหาริมทรัพย์"
+      vehicle: "ยานพาหนะ"
+      other_asset: "สินทรัพย์อื่นๆ"
+      credit_card: "บัตรเครดิต"
+      loan: "เงินกู้"
+      other_liability: "หนี้สินอื่นๆ"
+    types_plural:
+      depository: "เงินสด"
+      investment: "การลงทุน"
+      crypto: "คริปโต"
+      property: "อสังหาริมทรัพย์"
+      vehicle: "ยานพาหนะ"
+      other_asset: "สินทรัพย์อื่นๆ"
+      credit_card: "บัตรเครดิต"
+      loan: "เงินกู้"
+      other_liability: "หนี้สินอื่นๆ"
+    tax_treatments:
+      taxable: "ต้องเสียภาษี"
+      tax_deferred: "ชะลอภาษี"
+      tax_exempt: "ยกเว้นภาษี"
+      tax_advantaged: "ได้สิทธิประโยชน์ทางภาษี"
+    tax_treatment_descriptions:
+      taxable: "เสียภาษีจากกำไรเมื่อรับรู้"
+      tax_deferred: "เงินสมทบหักลดหย่อนได้ เสียภาษีเมื่อถอน"
+      tax_exempt: "เงินสมทบหลังหักภาษีแล้ว กำไรไม่ต้องเสียภาษี"
+      tax_advantaged: "ได้สิทธิประโยชน์ทางภาษีพิเศษตามเงื่อนไข"
+    subtype_regions:
+      us: "สหรัฐอเมริกา"
+      uk: "สหราชอาณาจักร"
+      ca: "แคนาดา"
+      au: "ออสเตรเลีย"
+      eu: "ยุโรป"
+      in: "อินเดีย"
+      generic: "ทั่วไป"
+    confirm_unlink:
+      title: "ยกเลิกการเชื่อมบัญชีกับผู้ให้บริการ?"
+      description_html: "คุณกำลังจะยกเลิกการเชื่อม <strong>%{account_name}</strong> กับ <strong>%{provider_name}</strong> บัญชีนี้จะกลายเป็นบัญชีที่กรอกข้อมูลเอง"
+      warning_title: "สิ่งที่จะเกิดขึ้น"
+      warning_wallet_connection: "ทุกบัญชีในการเชื่อมต่อ Apple Wallet นี้จะถูกยกเลิกการเชื่อม รายการและยอดคงเหลือจะยังอยู่ คุณเชื่อมต่อใหม่ได้ผ่านแอป Sure บน iOS ด้วยการตั้งค่า Wallet ใหม่"
+      warning_no_sync: "บัญชีจะไม่ซิงค์อัตโนมัติกับผู้ให้บริการอีกต่อไป"
+      warning_manual_updates: "คุณต้องเพิ่มรายการและอัปเดตยอดคงเหลือเอง"
+      warning_transactions_kept: "รายการและยอดคงเหลือเดิมทั้งหมดจะยังอยู่"
+      warning_can_delete: "หลังยกเลิกการเชื่อมแล้ว คุณสามารถลบบัญชีได้หากต้องการ"
+      confirm_button: "ยืนยันและยกเลิกการเชื่อม"
+    unlink:
+      success: "ยกเลิกการเชื่อมบัญชีเรียบร้อยแล้ว ตอนนี้เป็นบัญชีที่กรอกข้อมูลเอง"
+      not_linked: "บัญชีไม่ได้เชื่อมกับผู้ให้บริการ"
+      error: "ยกเลิกการเชื่อมบัญชีไม่สำเร็จ: %{error}"
+      generic_error: "เกิดข้อผิดพลาดที่ไม่คาดคิด กรุณาลองใหม่"
+    select_provider:
+      title: "เลือกผู้ให้บริการที่จะเชื่อม"
+      description: "เลือกผู้ให้บริการที่ต้องการใช้เชื่อม %{account_name}"
+      already_linked: "บัญชีนี้เชื่อมกับผู้ให้บริการแล้ว"
+      no_providers: "ยังไม่ได้ตั้งค่าผู้ให้บริการ"
+
+  email_confirmations:
+    new:
+      invalid_token: "ลิงก์ยืนยันไม่ถูกต้องหรือหมดอายุ"
+      success_login: "ยืนยันอีเมลของคุณแล้ว กรุณาเข้าสู่ระบบด้วยอีเมลใหม่"

@@ -1,0 +1,51 @@
+---
+th:
+  invitations:
+    accept_choice:
+      create_account: "สร้างบัญชีใหม่"
+      existing_account_hint: "มีบัญชีอยู่แล้ว? บัญชีที่มีอยู่ไม่สามารถเข้าร่วมครัวเรือนอื่นผ่านคำเชิญได้"
+      joined_household: "คุณเข้าร่วมครัวเรือนแล้ว"
+      message: "%{inviter} เชิญคุณเข้าร่วมในฐานะ%{role}"
+      title: "เข้าร่วม%{family}"
+    bulk_create:
+      download: "ดาวน์โหลดรายงาน"
+      errors:
+        email_not_queued: "บันทึกคำเชิญแล้ว แต่จัดคิวส่งอีเมลไม่ได้ ลบแล้วลองใหม่"
+        processing_failed: "ประมวลผลคำเชิญไม่ได้ ตรวจสอบว่ามีคำเชิญที่รอดำเนินการอยู่แล้วหรือไม่ก่อนลองใหม่"
+      invalid_role: "ส่งคำเชิญแบบกลุ่มได้เฉพาะสมาชิกและผู้เยี่ยมชม"
+      invite_more: "เชิญเพิ่ม"
+      no_emails: "กรอกอีเมลอย่างน้อยหนึ่งรายการ"
+      status:
+        invalid: "เชิญไม่ได้"
+        link_only: "พร้อมแชร์"
+        sent: "ส่งคำเชิญแล้ว"
+      summary: "ส่งแล้ว %{sent} พร้อมแชร์ %{link_only} ล้มเหลว %{invalid}"
+      title: "ผลการเชิญ"
+      too_many: "เชิญได้สูงสุด %{max} คนต่อครั้ง กรุณาส่งให้น้อยลง"
+    bulk_new:
+      emails_label: "อีเมล"
+      emails_placeholder: "กรอกอีเมลโดยคั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่"
+      role_guest: "ผู้เยี่ยมชม"
+      role_label: "บทบาท"
+      role_member: "สมาชิก"
+      submit: "ส่งคำเชิญ"
+      subtitle: "เชิญหลายคนเข้าร่วมบัญชี%{moniker}ของคุณบน %{product_name}"
+      title: "เชิญหลายคน"
+    create:
+      failure: "ส่งคำเชิญไม่สำเร็จ"
+      own_email: "คุณเชิญตัวเองไม่ได้"
+      success: "ส่งคำเชิญเรียบร้อยแล้ว"
+    destroy:
+      failure: "เกิดปัญหาในการลบคำเชิญ"
+      not_authorized: "คุณไม่มีสิทธิ์จัดการคำเชิญ"
+      success: "ลบคำเชิญเรียบร้อยแล้ว"
+    new:
+      email_label: "อีเมล"
+      email_placeholder: "กรอกอีเมล"
+      role_admin: "ผู้ดูแลระบบ"
+      role_guest: "ผู้เยี่ยมชม"
+      role_label: "บทบาท"
+      role_member: "สมาชิก"
+      submit: "ส่งคำเชิญ"
+      subtitle: "ส่งคำเชิญให้เข้าร่วมบัญชี%{moniker}ของคุณบน %{product_name}"
+      title: "เชิญบุคคล"

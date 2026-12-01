@@ -1,0 +1,136 @@
+---
+th:
+  budgets:
+    switcher:
+      aria_label: "สลับงบประมาณ"
+      household: "ครัวเรือน"
+    budget_donut:
+      spent: "ใช้ไป"
+      new_budget: "งบประมาณใหม่"
+      of_budget: "จาก %{amount}"
+      unused: "ยังไม่ได้ใช้"
+    budget_header:
+      today: "วันนี้"
+    budget_nav:
+      categories: "หมวดหมู่"
+      setup: "ตั้งค่า"
+    over_allocation_warning:
+      over_allocated_message: "คุณจัดสรรงบประมาณเกินวงเงิน กรุณาแก้ไขการจัดสรร"
+      fix_allocations: "แก้ไขการจัดสรร"
+    actuals_summary:
+      income: "รายรับ"
+      expenses: "รายจ่าย"
+    budgeted_summary:
+      expected_income: "รายรับที่คาดไว้"
+      budgeted: "งบที่ตั้งไว้"
+      earned: "ได้รับ %{amount}"
+      over: "เกิน %{amount}"
+      left: "เหลือ %{amount}"
+      spent: "ใช้ไป %{amount}"
+    edit:
+      setup_title: "ตั้งค่างบประมาณของคุณ"
+      setup_description: "กรอกรายรับรายเดือนและแผนการใช้จ่ายด้านล่างเพื่อตั้งค่างบประมาณ"
+      budgeted_spending: "งบการใช้จ่าย"
+      expected_income: "รายรับที่คาดไว้"
+      autosuggest_title: "แนะนำรายรับและงบการใช้จ่ายอัตโนมัติ"
+      autosuggest_description: "คำแนะนำอิงจากประวัติรายการ AI อาจผิดพลาดได้ โปรดตรวจสอบก่อนดำเนินการต่อ"
+      continue: "ดำเนินการต่อ"
+    name:
+      custom_range: "%{start} - %{end_date}"
+      month_year: "%{month}"
+    available_cash:
+      heading: "เงินสดในมือ"
+      subtitle: "แยกจากแผนด้านบน ไม่รวมอยู่ในแผน"
+      available: "เงินสดที่มี"
+      earmarked: "กันไว้สำหรับเป้าหมายแล้ว"
+      free: "เงินที่ใช้ได้จริง"
+      goals_link: "ดูเป้าหมาย"
+      currency_warning: "ยอดเงิน %{currencies} ไม่ถูกรวม เพราะยังไม่มีอัตราแลกเปลี่ยนเป็น %{currency}"
+    show:
+      categories:
+        amount: "จำนวนเงิน"
+        edit: "แก้ไข"
+        title: "หมวดหมู่"
+      on_track_categories:
+        short_title: "เป็นไปตามแผน"
+        title: "เป็นไปตามแผน"
+      over_budget_categories:
+        short_title: "เกินงบ"
+        title: "เกินงบ"
+      filter:
+        all: "ทั้งหมด"
+        aria_label: "กรองหมวดหมู่งบประมาณ"
+        on_track: "เป็นไปตามแผน"
+        over_budget: "เกินงบ"
+      tabs:
+        actual: "ยอดจริง"
+        budgeted: "งบที่ตั้งไว้"
+    copy_previous_prompt:
+      title: "ตั้งค่างบประมาณของคุณ"
+      description: "คุณสามารถคัดลอกงบประมาณจาก %{source_name} หรือเริ่มใหม่ก็ได้"
+      copy_button: "คัดลอกจาก %{source_name}"
+      fresh_button: "เริ่มใหม่"
+    copy_previous:
+      success: "คัดลอกงบประมาณจาก %{source_name} แล้ว"
+      no_source: "ไม่พบงบประมาณก่อนหน้าให้คัดลอก"
+      already_initialized: "งบประมาณนี้ถูกตั้งค่าไว้แล้ว"
+  budget_categories:
+    bills_reserved: "กันไว้สำหรับบิลแล้ว %{amount}"
+    bills_reserved_unconvertible:
+      one: "มี 1 บิลที่ยังไม่ได้กันเงินไว้ เพราะไม่มีอัตราแลกเปลี่ยน"
+      other: "มี %{count} บิลที่ยังไม่ได้กันเงินไว้ เพราะไม่มีอัตราแลกเปลี่ยน"
+    allocation_progress:
+      budget_exceeded_html: 'งบประมาณเกิน <span class="text-red-500 privacy-sensitive">%{amount}</span>'
+      left_to_allocate: "เหลือให้จัดสรร"
+      over_set: "> 100% ที่ตั้งไว้"
+      percent_set: "ตั้งไว้ %{percent}"
+    budget_category:
+      rolled_over: "+%{amount} ยกมา"
+    budget_category_form:
+      monthly_average: "เฉลี่ย %{amount}/เดือน"
+      rollover_label: "ยกยอด"
+      rollover_title: "ยกเงินที่เหลือของหมวดหมู่นี้ไปเดือนถัดไป"
+      shared_placeholder: "ใช้ร่วมกัน"
+      shared_title: "เว้นว่างไว้เพื่อใช้งบร่วมกับหมวดหมู่หลัก"
+    confirm_button:
+      confirm: "ยืนยัน"
+    move:
+      button_title: "ย้ายเงินจากหมวดหมู่นี้"
+      cancel: "ยกเลิก"
+      dialog_title: "ย้ายเงิน"
+      no_destination: "ตอนนี้ย้ายเงินได้เฉพาะซองนี้เท่านั้น หมวดหมู่ไม่สามารถส่งเงินให้หมวดหมู่หลักหรือหมวดหมู่ย่อยของตัวเองได้"
+      submit: "ย้าย"
+      amount_label: "จำนวนเงิน"
+      available: "ใช้ได้ %{amount}"
+      from_label: "จาก"
+      to_label: "ไปยัง"
+      success: "ย้ายเงินแล้ว"
+      errors:
+        different_budgets: "ทั้งสองหมวดหมู่ต้องอยู่ในงบประมาณเดียวกัน"
+        insufficient_funds: "มากกว่าที่จัดสรรไว้ในหมวดหมู่นี้"
+        non_positive_amount: "กรอกจำนวนเงินที่มากกว่าศูนย์"
+        parent_child: "ไม่สามารถย้ายเงินระหว่างหมวดหมู่กับหมวดหมู่ย่อยของตัวเองได้ ให้ปรับที่หมวดหมู่ย่อยโดยตรง"
+        same_category: "เลือกหมวดหมู่อื่นเพื่อย้ายเงินไปยัง"
+        uncategorized: "ไม่มีหมวดหมู่ ไม่ใช่ซองจริง จึงย้ายเงินเข้าหรือออกไม่ได้"
+    no_categories:
+      oops: "อุ๊ปส์!"
+      no_categories_message: "คุณยังไม่ได้สร้างหรือกำหนดหมวดหมู่รายจ่ายให้กับรายการของคุณ"
+      use_defaults: "ใช้ค่าเริ่มต้น (แนะนำ)"
+      new_category: "หมวดหมู่ใหม่"
+    index:
+      title: "แก้ไขงบประมาณตามหมวดหมู่"
+      description: "ปรับงบประมาณของแต่ละหมวดหมู่เพื่อกำหนดวงเงินการใช้จ่าย เงินที่ยังไม่ได้จัดสรรจะถูกนับเป็นไม่มีหมวดหมู่โดยอัตโนมัติ"
+    show:
+      category: "หมวดหมู่"
+      overview: "ภาพรวม"
+      spending: "การใช้จ่าย %{date}"
+      status: "สถานะ"
+      overspent: "ใช้เกิน"
+      left: "เหลือ"
+      budgeted: "งบที่ตั้งไว้"
+      rolled_over: "ยกยอดมา"
+      monthly_average_spending: "ค่าเฉลี่ยการใช้จ่ายรายเดือน"
+      monthly_median_spending: "ค่ามัธยฐานการใช้จ่ายรายเดือน"
+      recent_transactions: "รายการล่าสุด"
+      view_all_transactions: "ดูรายการทั้งหมดของหมวดหมู่นี้"
+      no_transactions: "ไม่พบรายการในช่วงงบประมาณนี้"

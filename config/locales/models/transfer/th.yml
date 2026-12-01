@@ -1,0 +1,22 @@
+---
+th:
+  activerecord:
+    errors:
+      models:
+        transfer:
+          attributes:
+            base:
+              inflow_cannot_be_in_multiple_transfers: "รายการเงินเข้าอยู่ในหลายการโอนไม่ได้"
+              must_be_from_different_accounts: "การโอนต้องมาจากคนละบัญชี"
+              must_be_from_same_family: "การโอนต้องอยู่ในครอบครัวเดียวกัน"
+              must_be_within_date_range: "วันที่ของรายการโอนต้องห่างกันไม่เกิน 4 วัน"
+              must_have_opposite_amounts: "รายการโอนต้องมีจำนวนเงินตรงข้ามกัน"
+              must_have_single_currency: "การโอนต้องใช้สกุลเงินเดียว"
+              outflow_cannot_be_in_multiple_transfers: "รายการเงินออกอยู่ในหลายการโอนไม่ได้"
+          different_accounts: "ต้องมาจากคนละบัญชี"
+          same_family: "ต้องอยู่ในครอบครัวเดียวกัน"
+          opposite_amounts: "ต้องมีจำนวนเงินตรงข้ามกัน"
+          within_days: "ต้องห่างกันไม่เกิน %{count} วัน"
+  transfer:
+    name: "โอนเงินไปยัง %{to_account}"
+    payment_name: "ชำระเงินไปยัง %{to_account}"

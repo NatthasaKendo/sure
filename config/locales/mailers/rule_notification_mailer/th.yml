@@ -1,0 +1,16 @@
+---
+th:
+  rule_notification_mailer:
+    digest:
+      subject:
+        one: "มี 1 รายการใหม่ตรงกับกฎของคุณบน %{product_name}"
+        other: "มี %{count} รายการใหม่ตรงกับกฎของคุณบน %{product_name}"
+      heading:
+        one: "มี 1 รายการใหม่ตรงกับกฎของคุณ"
+        other: "มี %{count} รายการใหม่ตรงกับกฎของคุณ"
+      intro: 'รายการเหล่านี้ตรงกับกฎ "%{rule}":'
+      date: "วันที่"
+      name: "ชื่อ"
+      account: "บัญชี"
+      amount: "จำนวนเงิน"
+      cta: "ดูรายการ"

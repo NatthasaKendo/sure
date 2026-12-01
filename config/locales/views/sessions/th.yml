@@ -1,0 +1,39 @@
+---
+th:
+  sessions:
+    create:
+      invalid_credentials: "อีเมลหรือรหัสผ่านไม่ถูกต้อง"
+      local_login_disabled: "ปิดการเข้าสู่ระบบด้วยรหัสผ่านในเครื่อง กรุณาใช้ single sign-on"
+      account_deactivated: "บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อผู้ดูแลระบบ"
+    destroy:
+      logout_successful: "ออกจากระบบเรียบร้อยแล้ว"
+    post_logout:
+      logout_successful: "ออกจากระบบเรียบร้อยแล้ว"
+    openid_connect:
+      account_linked: "เชื่อมบัญชีกับ %{provider} เรียบร้อยแล้ว"
+      failed: "ยืนยันตัวตนผ่าน OpenID Connect ไม่สำเร็จ"
+      legacy_issuer_relink_required: "การเชื่อมต่อ OIDC แบบเก่านี้ต้องยืนยันอีกครั้ง กรอกรหัสผ่าน Sure ของคุณเพื่อเชื่อมต่อใหม่ หากไม่มีรหัสผ่านในเครื่อง กรุณาติดต่อผู้ดูแลระบบ"
+    failure:
+      failed: "ยืนยันตัวตนไม่สำเร็จ"
+      sso_provider_unavailable: "ผู้ให้บริการ SSO ไม่พร้อมใช้งานในขณะนี้ กรุณาลองใหม่ภายหลังหรือติดต่อผู้ดูแลระบบ"
+      sso_invalid_response: "ได้รับการตอบกลับที่ไม่ถูกต้องจากผู้ให้บริการ SSO กรุณาลองใหม่"
+      sso_failed: "การยืนยันตัวตนด้วย single sign-on ไม่สำเร็จ กรุณาลองใหม่"
+    mobile_sso_start:
+      redirecting_html: "กำลังเปลี่ยนเส้นทางไปหน้าเข้าสู่ระบบ... <a href=\"%{url}\">คลิกที่นี่</a> หากไม่ถูกเปลี่ยนเส้นทาง"
+    new:
+      email: "อีเมล"
+      email_placeholder: "you@example.com"
+      forgot_password: "ลืมรหัสผ่าน?"
+      password: "รหัสผ่าน"
+      submit: "เข้าสู่ระบบ"
+      title: "Sure"
+      password_placeholder: "กรอกรหัสผ่านของคุณ"
+      openid_connect: "เข้าสู่ระบบด้วย OpenID Connect"
+      oidc: "เข้าสู่ระบบด้วย OpenID Connect"
+      google_auth_connect: "เข้าสู่ระบบด้วย Google"
+      local_login_admin_only: "การเข้าสู่ระบบในเครื่องจำกัดเฉพาะผู้ดูแลระบบ"
+      passkey_button: "เข้าสู่ระบบด้วย passkey"
+      passkey_unsupported: "เบราว์เซอร์นี้ไม่รองรับ passkey"
+      no_auth_methods_enabled: "ยังไม่ได้เปิดใช้วิธียืนยันตัวตนใดๆ กรุณาติดต่อผู้ดูแลระบบ"
+      demo_banner_title: "โหมดเดโมเปิดอยู่"
+      demo_banner_message: "นี่คือสภาพแวดล้อมสาธิต ระบบกรอกข้อมูลเข้าสู่ระบบให้ล่วงหน้าเพื่อความสะดวก กรุณาอย่ากรอกข้อมูลจริงหรือข้อมูลสำคัญ"
