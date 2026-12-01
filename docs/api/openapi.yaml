@@ -2550,6 +2550,7 @@ components:
           - PdfImport
           - QifImport
           - SureImport
+          - ThaiStatementImport
         status:
           type: string
           enum:
@@ -2608,6 +2609,7 @@ components:
           - PdfImport
           - QifImport
           - SureImport
+          - ThaiStatementImport
         status:
           type: string
           enum:
@@ -8250,6 +8252,7 @@ paths:
           - PdfImport
           - QifImport
           - SureImport
+          - ThaiStatementImport
       responses:
         '200':
           description: imports filtered by type
@@ -8322,6 +8325,7 @@ paths:
                   - PdfImport
                   - QifImport
                   - SureImport
+                  - ThaiStatementImport
                   description: Import type (defaults to TransactionImport). MonarchImport
                     imports are created in the web app; requesting one here returns
                     422 unsupported_type.
@@ -8436,6 +8440,7 @@ paths:
                   - PdfImport
                   - QifImport
                   - SureImport
+                  - ThaiStatementImport
                   description: Import type (defaults to TransactionImport). MonarchImport
                     imports are created in the web app; requesting one here returns
                     422 unsupported_type.

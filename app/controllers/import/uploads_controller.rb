@@ -31,6 +31,8 @@ class Import::UploadsController < ApplicationController
       update_sure_import_upload
     elsif @import.is_a?(MonarchImport)
       update_monarch_import_upload
+    elsif @import.is_a?(ThaiStatementImport)
+      update_thai_statement_upload
     elsif csv_valid?(csv_str)
       @import.account = import_account_id.present? ? accessible_accounts.find(import_account_id) : nil
       @import.assign_attributes(raw_file_str: csv_str, col_sep: upload_params[:col_sep])
@@ -95,6 +97,32 @@ class Import::UploadsController < ApplicationController
           return
         rescue MonarchImport::Exports::Error => e
           error = e.message
+        end
+      end
+
+      flash.now[:alert] = error
+      render :show, status: :unprocessable_entity
+    end
+
+    def update_thai_statement_upload
+      file = upload_params[:import_file]
+      account = accessible_accounts.find_by(id: import_account_id)
+
+      error = if file.blank?
+        t("thai_statement_import.errors.file_required")
+      elsif account.nil?
+        t("thai_statement_import.errors.account_required")
+      elsif file.size > Import::MAX_PDF_SIZE
+        t("imports.create.pdf_too_large", max_size: Import::MAX_PDF_SIZE / 1.megabyte)
+      end
+
+      unless error
+        begin
+          result = @import.import_statement!(file.read, account: account)
+          redirect_to import_clean_path(@import), notice: t("thai_statement_import.uploaded", count: result.transactions.size)
+          return
+        rescue ThaiStatement::Error => e
+          error = t("thai_statement_import.errors.#{e.i18n_key}")
         end
       end
 
