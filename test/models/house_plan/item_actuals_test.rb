@@ -22,7 +22,7 @@ class HousePlan::ItemActualsTest < ActiveSupport::TestCase
   end
 
   def actuals
-    HousePlan::ItemActuals.new(@plan.reload, today: @today)
+    HousePlan::ItemActuals.new(@plan.reload, user: users(:family_admin), today: @today)
   end
 
   test "averages the last three full months" do
@@ -88,6 +88,27 @@ class HousePlan::ItemActualsTest < ActiveSupport::TestCase
     assert_equal 1_000, actuals.for(item).average
   end
 
+  test "another member's private account stays out of the actuals" do
+    item = expense_item
+    private_account = Account.create!(family: @family, owner: users(:family_member), name: "Private", balance: 0,
+                                      currency: "USD", accountable: Depository.new)
+    spend(Date.new(2021, 5, 5), 1_000)
+    create_transaction(account: private_account, date: Date.new(2021, 5, 6), amount: 4_000, category: @food, currency: "USD")
+
+    admin = HousePlan::ItemActuals.new(@plan.reload, user: users(:family_admin), today: @today)
+    member = HousePlan::ItemActuals.new(@plan.reload, user: users(:family_member), today: @today)
+
+    assert_equal 1_000, admin.for(item).average
+    assert_equal 4_000, member.for(item).average
+  end
+
+  test "accounts excluded from reports stay out" do
+    item = expense_item
+    spend(Date.new(2021, 5, 5), 1_000)
+    @account.update!(exclude_from_reports: true)
+
+    assert_nil actuals.for(item).average
+  end
   test "shortfall is how far the real figure is behind plan" do
     expense = expense_item(amount: 800)
     spend(Date.new(2021, 5, 5), 1_000)

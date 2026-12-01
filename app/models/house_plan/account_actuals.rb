@@ -4,8 +4,11 @@
 # yet that month counts as zero, and a balance that can't be converted to the
 # plan currency is ignored for that month.
 class HousePlan::AccountActuals
-  def initialize(plan, today: Date.current)
+  # Only accounts the viewing user can see count: a plan is shared by the family,
+  # but a member's private account must not leak into another member's totals.
+  def initialize(plan, user:, today: Date.current)
     @plan = plan
+    @user = user
     @today = today
   end
 
@@ -18,7 +21,7 @@ class HousePlan::AccountActuals
   end
 
   private
-    attr_reader :plan, :today
+    attr_reader :plan, :user, :today
 
     def months
       first = plan.start_month
@@ -29,7 +32,7 @@ class HousePlan::AccountActuals
     end
 
     def account_ids
-      @account_ids ||= plan.savings_accounts.pluck(:id)
+      @account_ids ||= user.accessible_accounts.where(id: plan.savings_account_ids).pluck(:id)
     end
 
     # { account_id => { month => balance in plan currency } }, with an account's

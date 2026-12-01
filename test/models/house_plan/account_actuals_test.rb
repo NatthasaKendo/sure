@@ -12,7 +12,7 @@ class HousePlan::AccountActualsTest < ActiveSupport::TestCase
   end
 
   def actuals(today: Date.new(2026, 11, 15))
-    HousePlan::AccountActuals.new(@plan, today: today).by_month
+    HousePlan::AccountActuals.new(@plan, user: users(:family_admin), today: today).by_month
   end
 
   test "reports the last balance of each month" do
@@ -64,6 +64,19 @@ class HousePlan::AccountActualsTest < ActiveSupport::TestCase
     assert_equal 200, actuals[Date.new(2026, 9, 1)]
   end
 
+  test "a member's private account stays out of other members' totals" do
+    private_fund = Account.create!(family: @family, owner: users(:family_member), name: "Private fund", balance: 0,
+                                   currency: "USD", accountable: Depository.new)
+    @plan.update!(savings_account_ids: [ @savings.id, private_fund.id ])
+    create_balance(account: @savings, date: Date.new(2026, 9, 30), balance: 200)
+    create_balance(account: private_fund, date: Date.new(2026, 9, 30), balance: 5_000)
+
+    admin_view = HousePlan::AccountActuals.new(@plan, user: users(:family_admin), today: Date.new(2026, 11, 15)).by_month
+    member_view = HousePlan::AccountActuals.new(@plan, user: users(:family_member), today: Date.new(2026, 11, 15)).by_month
+
+    assert_equal 200, admin_view[Date.new(2026, 9, 1)]
+    assert_equal 5_000, member_view[Date.new(2026, 9, 1)]
+  end
   test "is empty without linked accounts" do
     @plan.update!(savings_account_ids: [])
 

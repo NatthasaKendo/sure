@@ -3,6 +3,9 @@
 # whose real balances are compared with it.
 class HousePlan < ApplicationRecord
   MAX_HORIZON_MONTHS = 600
+  # Well below the decimal(19,4) columns, so an oversized figure fails validation
+  # instead of raising a database error.
+  MAX_AMOUNT = 10**12
 
   belongs_to :family
 
@@ -18,10 +21,10 @@ class HousePlan < ApplicationRecord
 
   validates :currency, :start_month, presence: true
   validates :starting_cash, :gross_income, :net_income, :living_expense,
-            numericality: { greater_than_or_equal_to: 0 }
+            numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_AMOUNT }
   validates :comfort_pct, :bank_dsr_min_pct, :bank_dsr_max_pct,
             numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }
-  validates :emergency_months, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :emergency_months, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 120 }
   validates :horizon_months, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_HORIZON_MONTHS }
   validate :savings_accounts_must_belong_to_family
 
@@ -61,18 +64,18 @@ class HousePlan < ApplicationRecord
     gross_income * bank_dsr_max_pct / 100
   end
 
-  def account_actuals
-    @account_actuals ||= HousePlan::AccountActuals.new(self)
+  def account_actuals(user)
+    (@account_actuals ||= {})[user.id] ||= HousePlan::AccountActuals.new(self, user: user)
   end
 
-  def item_actuals
-    @item_actuals ||= HousePlan::ItemActuals.new(self)
+  def item_actuals(user)
+    (@item_actuals ||= {})[user.id] ||= HousePlan::ItemActuals.new(self, user: user)
   end
 
   # Month-end cash by month: a hand-entered balance overrides the one read from
   # the linked accounts.
-  def actual_balances
-    account_actuals.by_month.merge(actuals.to_h { |actual| [ actual.month, actual.balance ] })
+  def actual_balances(user)
+    account_actuals(user).by_month.merge(actuals.to_h { |actual| [ actual.month, actual.balance ] })
   end
 
   def money(amount)

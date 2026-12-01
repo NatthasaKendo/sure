@@ -11,8 +11,11 @@ class HousePlan::ItemActuals
 
   Actual = Struct.new(:item, :average, :months, :this_month, keyword_init: true)
 
-  def initialize(plan, today: Date.current)
+  # Reads only the entries of accounts the viewing user can see and that count
+  # in reports, as the budget does.
+  def initialize(plan, user:, today: Date.current)
     @plan = plan
+    @user = user
     @today = today
   end
 
@@ -42,7 +45,7 @@ class HousePlan::ItemActuals
   end
 
   private
-    attr_reader :plan, :today
+    attr_reader :plan, :user, :today
 
     def current_month
       today.beginning_of_month
@@ -102,7 +105,7 @@ class HousePlan::ItemActuals
     end
 
     def entries
-      plan.family.entries.where(excluded: false)
+      Entry.where(account_id: plan.family.accounts.accessible_by(user).included_in_reports.select(:id)).where(excluded: false)
     end
 
     def convert(amount, currency, month)

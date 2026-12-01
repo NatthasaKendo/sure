@@ -1,6 +1,7 @@
 require "test_helper"
 
 class HousePlansControllerTest < ActionDispatch::IntegrationTest
+  include BalanceTestHelper
   setup do
     @user = users(:family_admin)
     @family = @user.family
@@ -97,6 +98,57 @@ class HousePlansControllerTest < ActionDispatch::IntegrationTest
     assert_equal 36, @plan.reload.horizon_months
   end
 
+  test "show leaves another member's private account balance out" do
+    private_fund = Account.create!(family: @family, owner: users(:family_member), name: "Hidden fund", balance: 0,
+                                   currency: "USD", accountable: Depository.new)
+    @plan.update!(savings_account_ids: [ private_fund.id ])
+    create_balance(account: private_fund, date: Date.current, balance: 987_654)
+
+    get house_plan_url
+    assert_response :success
+    assert_no_match "987,654", response.body
+
+    sign_in users(:family_member)
+    get house_plan_url
+    assert_match "987,654", response.body
+  end
+
+  test "saving settings keeps links to accounts the user cannot see" do
+    private_fund = Account.create!(family: @family, owner: users(:family_member), name: "Hidden fund", balance: 0,
+                                   currency: "USD", accountable: Depository.new)
+    @plan.update!(savings_account_ids: [ private_fund.id, accounts(:depository).id ])
+
+    patch house_plan_url, params: { house_plan: { horizon_months: "24", savings_account_ids: [ "" ] } }
+
+    assert_redirected_to house_plan_url
+    assert_equal [ private_fund.id ], @plan.reload.savings_account_ids
+  end
+
+  test "saving settings adds newly ticked accounts next to hidden links" do
+    private_fund = Account.create!(family: @family, owner: users(:family_member), name: "Hidden fund", balance: 0,
+                                   currency: "USD", accountable: Depository.new)
+    @plan.update!(savings_account_ids: [ private_fund.id ])
+
+    patch house_plan_url, params: { house_plan: { horizon_months: "24", savings_account_ids: [ "", accounts(:depository).id ] } }
+
+    assert_equal [ private_fund.id, accounts(:depository).id ].sort, @plan.reload.savings_account_ids.sort
+  end
+
+  test "calculator figures are clamped so a huge term cannot stall the page" do
+    get house_plan_url(calc: { rate: "1000000", years: "100000000", price: "-5", down: "abc" })
+
+    assert_response :success
+    assert_select "input[name='calc[years]'][value='50']"
+    assert_select "input[name='calc[rate]'][value='100']"
+    assert_select "input[name='calc[price]'][value='0']"
+    assert_select "input[name='calc[down]'][value='0']"
+  end
+
+  test "an oversized setting is refused, not a server error" do
+    patch house_plan_url, params: { house_plan: { starting_cash: "1e20" } }
+
+    assert_response :unprocessable_entity
+  end
   test "guests can look but not change" do
     sign_in family_guest
 

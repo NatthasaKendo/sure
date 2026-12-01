@@ -58,10 +58,24 @@ class HousePlanTest < ActiveSupport::TestCase
     create_balance(account: account, date: Date.current, balance: 9_000)
     @plan.actuals.create!(month: Date.current.beginning_of_month << 1, balance: 1_234)
 
-    balances = @plan.actual_balances
+    balances = @plan.actual_balances(users(:family_admin))
 
     assert_equal 1_234, balances[Date.current.beginning_of_month << 1]
     assert_equal 9_000, balances[Date.current.beginning_of_month]
+  end
+
+  test "money fields beyond the column range are invalid instead of raising" do
+    assert_not @plan.update(starting_cash: 10**15)
+    assert_not @plan.items.new(name: "x", kind: "income", amount: 10**15, start_month: "2026-10").valid?
+    assert_not @plan.actuals.new(month: "2026-10", balance: -(10**15)).valid?
+    assert_not @plan.scenarios.new(name: "x", purchase_month: "2026-10", house_price: 10**15).valid?
+  end
+
+  test "an unknown item kind is invalid instead of raising" do
+    item = @plan.items.new(name: "x", kind: "bogus", amount: 1, start_month: "2026-10")
+
+    assert_not item.valid?
+    assert_includes item.errors.attribute_names, :kind
   end
 
   test "lump sum items have no end month" do
