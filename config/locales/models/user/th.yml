@@ -1,0 +1,23 @@
+---
+th:
+  activerecord:
+    attributes:
+      user:
+        email: "อีเมล"
+        family: "%{moniker}"
+        family_id: "%{moniker}"
+        first_name: "ชื่อ"
+        last_name: "นามสกุล"
+        password: "รหัสผ่าน"
+        password_confirmation: "ยืนยันรหัสผ่าน"
+        password_challenge: "รหัสผ่านปัจจุบัน"
+    errors:
+      models:
+        user:
+          attributes:
+            base:
+              cannot_deactivate_admin_with_other_users: "ผู้ดูแลระบบลบบัญชีไม่ได้ขณะที่ยังมีผู้ใช้อื่นอยู่ กรุณาลบสมาชิกทั้งหมดก่อน"
+              provider_item_has_other_accounts: "ผู้ใช้เป็นเจ้าของบัญชีที่เชื่อมกับการเชื่อมต่อผู้ให้บริการ ซึ่งมีบัญชีของผู้ใช้อื่นด้วย ย้ายหรือยกเลิกการเชื่อมบัญชีเหล่านั้นก่อนเปลี่ยนการเป็นสมาชิกของครอบครัว/กลุ่ม"
+              cannot_remove_last_super_admin: "ลบซูเปอร์แอดมินที่ใช้งานอยู่คนสุดท้ายไม่ได้ กรุณาเลื่อนผู้ใช้อื่นเป็นซูเปอร์แอดมินก่อน"
+            profile_image:
+              invalid_file_size: "ขนาดไฟล์ต้องน้อยกว่า %{max_megabytes}MB"

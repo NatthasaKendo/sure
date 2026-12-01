@@ -1,0 +1,11 @@
+---
+th:
+  address:
+    attributes:
+      country: "ประเทศ"
+      line1: "ที่อยู่บรรทัด 1"
+      line2: "ที่อยู่บรรทัด 2"
+      locality: "ตำบล/แขวง"
+      postal_code: "รหัสไปรษณีย์"
+      region: "จังหวัด"
+    format: "%{line1} %{line2}, %{locality}, %{region} %{postal_code} %{country}"

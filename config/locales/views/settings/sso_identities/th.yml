@@ -1,0 +1,7 @@
+---
+th:
+  settings:
+    sso_identities:
+      destroy:
+        cannot_unlink_last: "ยกเลิกการเชื่อมข้อมูลระบุตัวตนสุดท้ายไม่ได้"
+        success: "สำเร็จ"

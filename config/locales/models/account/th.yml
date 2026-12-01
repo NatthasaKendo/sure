@@ -1,0 +1,53 @@
+---
+th:
+  account_order:
+    balance_asc:
+      label: "ยอดคงเหลือ (น้อยไปมาก)"
+      label_short: "ยอดคงเหลือ ↑"
+    balance_desc:
+      label: "ยอดคงเหลือ (มากไปน้อย)"
+      label_short: "ยอดคงเหลือ ↓"
+    manual:
+      label: "กำหนดเอง (ลากเพื่อจัดลำดับ)"
+      label_short: "กำหนดเอง"
+    name_asc:
+      label: "ชื่อ (ก-ฮ)"
+      label_short: "ชื่อ ↑"
+    name_desc:
+      label: "ชื่อ (ฮ-ก)"
+      label_short: "ชื่อ ↓"
+  activerecord:
+    attributes:
+      account:
+        balance: "ยอดคงเหลือ"
+        currency: "สกุลเงิน"
+        family: "%{moniker}"
+        family_id: "%{moniker}"
+        logo: "โลโก้"
+        name: "ชื่อ"
+        subtype: "ประเภทย่อย"
+      depository:
+        subtype: "ประเภทบัญชี"
+      investment:
+        subtype: "ประเภทการลงทุน"
+      loan:
+        subtype: "ประเภทเงินกู้"
+    errors:
+      models:
+        account:
+          attributes:
+            logo:
+              invalid_content_type: "ต้องเป็นรูปภาพ PNG, JPEG, GIF, WebP หรือ ICO"
+              too_large: "ต้องมีขนาดเล็กกว่า %{max_size} MB"
+            base:
+              cost_tag_other_family: "แท็กต้นทุนต้องเป็นหนึ่งในแท็กของคุณเอง"
+    models:
+      account: "บัญชี"
+      account/credit: "บัตรเครดิต"
+      account/depository: "บัญชีธนาคาร"
+      account/investment: "การลงทุน"
+      account/loan: "เงินกู้"
+      account/other_asset: "สินทรัพย์อื่นๆ"
+      account/other_liability: "หนี้สินอื่นๆ"
+      account/property: "อสังหาริมทรัพย์"
+      account/vehicle: "ยานพาหนะ"

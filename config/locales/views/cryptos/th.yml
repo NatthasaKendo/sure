@@ -1,0 +1,20 @@
+---
+th:
+  cryptos:
+    edit:
+      edit: "แก้ไข %{account}"
+    form:
+      subtype_label: "ประเภทบัญชี"
+      subtype_prompt: "เลือกประเภทบัญชี"
+      subtype_none: "ไม่มี"
+      tax_treatment_label: "การเสียภาษี"
+      tax_treatment_hint: "คริปโตส่วนใหญ่ถือในบัญชีที่ต้องเสียภาษี เลือกตัวเลือกอื่นหากถือในบัญชีที่ได้สิทธิประโยชน์ทางภาษี"
+    new:
+      title: "กรอกยอดคงเหลือของบัญชี"
+    subtypes:
+      wallet:
+        short: "กระเป๋า"
+        long: "กระเป๋าคริปโต"
+      exchange:
+        short: "แพลตฟอร์มซื้อขาย"
+        long: "แพลตฟอร์มซื้อขายคริปโต"

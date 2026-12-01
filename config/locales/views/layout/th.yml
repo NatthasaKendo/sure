@@ -1,0 +1,44 @@
+---
+th:
+  layouts:
+    application:
+      insights: "ข้อมูลเชิงลึก"
+      privacy_mode: "สลับโหมดความเป็นส่วนตัว"
+      resize_left_sidebar: "ปรับขนาดแถบบัญชี"
+      resize_right_sidebar: "ปรับขนาดแถบผู้ช่วย"
+      skip_to_main: "ข้ามไปยังเนื้อหาหลัก"
+      release_highlight:
+        title: "มีอะไรใหม่"
+        done: "รับทราบ"
+      nav:
+        assistant: "ผู้ช่วย"
+        bills: "บิล"
+        budgets: "งบประมาณ"
+        home: "หน้าแรก"
+        plan: "แผน"
+        portfolio: "พอร์ตการลงทุน"
+        reports: "รายงาน"
+        goals: "เป้าหมาย"
+        transactions: "รายการ"
+    auth:
+      existing_account: "มีบัญชีอยู่แล้ว?"
+      no_account: "เพิ่งเริ่มใช้ %{product_name}?"
+      sign_in: "เข้าสู่ระบบ"
+      sign_up: "สร้างบัญชี"
+    shared:
+      footer:
+        privacy_policy: "นโยบายความเป็นส่วนตัว"
+        terms_of_service: "ข้อกำหนดการใช้งาน"
+      confirm_dialog:
+        are_you_sure: "แน่ใจหรือไม่?"
+        cannot_be_undone: "การดำเนินการนี้ย้อนกลับไม่ได้"
+        confirm: "ยืนยัน"
+      notification_tray:
+        download_complete: "ดาวน์โหลดเสร็จแล้ว"
+        download_failed: "ดาวน์โหลดไม่สำเร็จ กรุณาลองใหม่"
+        download_location: "ไฟล์อยู่ในโฟลเดอร์ดาวน์โหลดของคุณ"
+        order_save_failed: "ยืนยันไม่ได้ว่าบันทึกลำดับใหม่แล้ว ตรวจสอบการเชื่อมต่อและโหลดหน้าใหม่เพื่อดูลำดับที่บันทึกไว้"
+    trial:
+      open_demo: "เปิดเดโม"
+      data_deleted_in_days: "ข้อมูลจะถูกลบใน %{days} วัน"
+      contribute: "มีส่วนร่วม"

@@ -1,0 +1,77 @@
+---
+th:
+  concerns:
+    self_hostable:
+      redis_configured: "ตั้งค่า Redis เรียบร้อยแล้ว! ตอนนี้คุณสามารถตั้งค่าแอปพลิเคชัน Sure ได้"
+  shared:
+    preview: "ตัวอย่าง"
+    exchange_rate_notes:
+      missing:
+        one: "ยังไม่มีอัตราแลกเปลี่ยนจาก %{currencies} เป็น %{currency} ยอดรวมบางส่วนอาจไม่รวมจำนวนเงินใน %{currencies}"
+        other: "ยังไม่มีอัตราแลกเปลี่ยนจาก %{currencies} เป็น %{currency} ยอดรวมบางส่วนอาจไม่รวมจำนวนเงินในสกุลเงินเหล่านั้น"
+      stale:
+        one: "อัตราแลกเปลี่ยนล่าสุดเป็น %{currency} ไม่เป็นปัจจุบัน: %{rates} ยอดรวมของวันนี้ใช้อัตรานี้"
+        other: "อัตราแลกเปลี่ยนล่าสุดเป็น %{currency} ไม่เป็นปัจจุบัน: %{rates} ยอดรวมของวันนี้ใช้อัตราเหล่านี้"
+      stale_rate: "%{from} ณ วันที่ %{date}"
+    dot_separator: "·"
+    sync_toast:
+      message: "มีข้อมูลใหม่"
+      refresh: "รีเฟรช"
+    confirm_modal:
+      accept: "ยืนยัน"
+      body_html: "<p>คุณจะไม่สามารถยกเลิกการตัดสินใจนี้ได้</p>"
+      cancel: "ยกเลิก"
+      title: "แน่ใจหรือไม่?"
+    money_field:
+      above_max: "กรอกจำนวนเงินไม่เกิน %{max}"
+      below_min: "กรอกจำนวนเงินอย่างน้อย %{min}"
+      invalid_amount: "กรอกจำนวนเงินหรือสูตรคำนวณที่ถูกต้อง"
+      label: "จำนวนเงิน"
+      operator_add: "บวก"
+      operator_subtract: "ลบ"
+      operator_multiply: "คูณ"
+      operator_divide: "หาร"
+      operator_equals: "คำนวณ"
+      calculator_show: "แสดงเครื่องคิดเลข"
+      calculator_hide: "ซ่อนเครื่องคิดเลข"
+      expression_placeholder: "เช่น %{example}"
+    exchange_rate_tabs:
+      calculate_rate_tab: "คำนวณอัตราแลกเปลี่ยน"
+      convert_tab: "แปลงด้วยอัตราแลกเปลี่ยน"
+      destination_amount: "จำนวนเงินปลายทาง"
+      exchange_rate: "อัตราแลกเปลี่ยน"
+      exchange_rate_help: "เลือกวิธีกรอกจำนวนเงิน"
+    syncing_notice:
+      syncing: "กำลังซิงค์ข้อมูลบัญชี..."
+    require_admin: "เฉพาะผู้ดูแลระบบเท่านั้นที่ดำเนินการนี้ได้"
+    require_non_guest: "ผู้เยี่ยมชมไม่สามารถดำเนินการนี้ได้"
+    require_connector_owner: "คุณจัดการได้เฉพาะการเชื่อมต่อที่คุณเพิ่มเอง"
+    custom_confirm:
+      default_title: "แน่ใจหรือไม่?"
+      default_body: "การดำเนินการนี้ย้อนกลับไม่ได้"
+      default_btn_text: "ยืนยัน"
+      resource_deletion_title: "ลบ%{resource}?"
+      resource_deletion_body: "แน่ใจหรือไม่ว่าต้องการลบ%{resource}? การดำเนินการนี้ย้อนกลับไม่ได้"
+      resource_deletion_btn_text: "ลบ%{resource}"
+    family_moniker:
+      group_plural: "กลุ่ม"
+      group_singular: "กลุ่ม"
+      plural: "ครอบครัว"
+      singular: "ครอบครัว"
+    trend_change:
+      no_change: "ไม่เปลี่ยนแปลง"
+    cancel: "ยกเลิก"
+    transaction_tabs:
+      expense: "รายจ่าย"
+      income: "รายรับ"
+      transfer: "โอนเงิน"
+    sidekiq_health_banner:
+      title: "ข้อมูลบางส่วนอาจไม่เป็นปัจจุบัน"
+      body: "งานเบื้องหลังไม่ได้ถูกประมวลผล ยอดคงเหลือ มูลค่าสุทธิ และการซิงค์บัญชีอาจล้าหลังหรือขาดหาย"
+      cta: "ดูสถานะระบบ"
+      reasons:
+        redis_unreachable: "แอปเชื่อมต่อ Redis ไม่ได้ ตรวจสอบ REDIS_URL และตรวจว่า Redis ทำงานอยู่"
+        no_worker_processes: "ไม่มีโปรเซส Sidekiq worker เชื่อมต่ออยู่ เริ่มคอนเทนเนอร์ worker หรือ systemd unit"
+        stale_heartbeat: "Sidekiq worker ไม่ได้รายงานสถานะมาสักพัก อาจค้างหรือหยุดทำงาน"
+        ai_queues_not_polled: "ไม่มี worker ประมวลผลคิว AI (แชต ตรวจจับร้านค้า จัดหมวดหมู่) ตรวจสอบว่า worker โหลด config/sidekiq.yml"
+        queue_backed_up: "งานที่รอนานที่สุดเกินเวลาที่กำหนด worker ยังทำงานอยู่แต่ประมวลผลไม่ทัน"

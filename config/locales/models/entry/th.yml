@@ -1,0 +1,9 @@
+---
+th:
+  activerecord:
+    errors:
+      models:
+        entry:
+          attributes:
+            base:
+              invalid_sell_quantity: "ขาย %{sell_qty} หุ้นของ %{ticker} ไม่ได้ เพราะคุณถืออยู่เพียง %{current_qty} หุ้น"

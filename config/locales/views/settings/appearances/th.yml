@@ -1,0 +1,27 @@
+---
+th:
+  settings:
+    appearances:
+      show:
+        page_title: "รูปลักษณ์"
+        theme_title: "ธีม"
+        theme_subtitle: "เลือกธีมที่ต้องการสำหรับแอป"
+        theme_dark: "มืด"
+        theme_light: "สว่าง"
+        theme_system: "ตามระบบ"
+        modals_title: "หน้าต่างป๊อปอัป"
+        modals_subtitle: "ปรับแต่งการทำงานของหน้าต่างป๊อปอัป"
+        disable_modal_click_outside_title: "ไม่ปิดป๊อปอัปเมื่อคลิกด้านนอก"
+        disable_modal_click_outside_description: "ป้องกันไม่ให้ป๊อปอัปปิดเมื่อคลิกนอกหน้าต่าง ช่วยป้องกันการสูญเสียข้อมูลที่ยังไม่ได้บันทึกโดยไม่ตั้งใจ"
+        transactions_title: "รายการ"
+        transactions_subtitle: "ปรับแต่งวิธีแสดงรายการ"
+        dashboard_title: "แดชบอร์ด"
+        dashboard_subtitle: "ปรับแต่งวิธีแสดงแดชบอร์ด"
+        dashboard_two_column_title: "เลย์เอาต์สองคอลัมน์"
+        dashboard_two_column_description: "แสดงวิดเจ็ตของแดชบอร์ดเป็นสองคอลัมน์บนหน้าจอใหญ่ พร้อมปุ่มปรับความกว้างและความสูงที่ส่วนหัวของแต่ละวิดเจ็ต เมื่อปิด วิดเจ็ตจะเรียงเป็นคอลัมน์เดียว"
+        dashboard_account_groups_title: "ขยายไว้เป็นค่าเริ่มต้น"
+        dashboard_account_groups_description: "ส่วนบัญชีเหล่านี้จะขยายไว้บนแดชบอร์ดและแถบบัญชีด้านข้าง คุณยังย่อเองได้ทุกเมื่อ"
+        split_grouped_title: "จัดกลุ่มรายการที่แยกส่วน"
+        split_grouped_description: "แสดงรายการที่แยกส่วนไว้ใต้รายการหลักในรายการธุรกรรม เมื่อปิด รายการย่อยจะแสดงเป็นแถวแยกกัน"
+        auto_generate_transaction_names_title: "สร้างชื่อรายการอัตโนมัติ"
+        auto_generate_transaction_names_description: "เมื่อรายการที่กรอกเองไม่ได้ใส่ชื่อ ระบบจะเติมจากหมวดหมู่และร้านค้าที่เลือก (เช่น \"ความบันเทิง - Netflix\") หากไม่ได้เลือกทั้งสองอย่างยังต้องใส่ชื่อ มีผลกับทั้งครอบครัว และใช้กับรายการใหม่เท่านั้น"

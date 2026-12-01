@@ -1,0 +1,55 @@
+---
+th:
+  settings:
+    profiles:
+      destroy:
+        cannot_remove_self: "คุณไม่สามารถลบตัวเองออกจากบัญชีได้"
+        member_owns_other_family_data: "สมาชิกคนนี้ยังเป็นเจ้าของบัญชีในครัวเรือนอื่น จึงลบไม่ได้ กรุณาโอนหรือลบบัญชีเหล่านั้นก่อน"
+        member_removal_failed: "เกิดปัญหาในการลบสมาชิก"
+        member_removed: "ลบสมาชิกเรียบร้อยแล้ว"
+        not_authorized: "คุณไม่มีสิทธิ์ลบสมาชิก"
+      show:
+        confirm_delete:
+          body: "แน่ใจหรือไม่ว่าต้องการลบบัญชีของคุณอย่างถาวร? การดำเนินการนี้ย้อนกลับไม่ได้"
+          title: "ลบบัญชี?"
+        confirm_reset:
+          body: "แน่ใจหรือไม่ว่าต้องการรีเซ็ตบัญชีของคุณ? ระบบจะลบบัญชี หมวดหมู่ ร้านค้า แท็ก และข้อมูลอื่นๆ ทั้งหมดของคุณ การดำเนินการนี้ย้อนกลับไม่ได้"
+          title: "รีเซ็ตบัญชี?"
+        confirm_reset_with_sample_data:
+          body: "แน่ใจหรือไม่ว่าต้องการรีเซ็ตบัญชีและโหลดข้อมูลตัวอย่าง? ระบบจะลบข้อมูลเดิมของคุณและแทนที่ด้วยข้อมูลสาธิต เพื่อให้คุณสำรวจ Sure ได้อย่างปลอดภัย"
+          title: "รีเซ็ตบัญชีและโหลดข้อมูลตัวอย่าง?"
+        confirm_remove_invitation:
+          body: "แน่ใจหรือไม่ว่าต้องการลบคำเชิญของ %{email}?"
+          title: "ลบคำเชิญ"
+        confirm_remove_member:
+          body: "แน่ใจหรือไม่ว่าต้องการลบ %{name} ออกจากบัญชีของคุณ?"
+          title: "ลบสมาชิก"
+        danger_zone_title: "โซนอันตราย"
+        delete_account: "ลบบัญชี"
+        delete_account_warning: "การลบบัญชีจะลบข้อมูลทั้งหมดของคุณอย่างถาวรและย้อนกลับไม่ได้"
+        reset_account: "รีเซ็ตบัญชี"
+        reset_account_warning: "การรีเซ็ตบัญชีจะลบบัญชี หมวดหมู่ ร้านค้า แท็ก และข้อมูลอื่นๆ ทั้งหมดของคุณ แต่ยังคงบัญชีผู้ใช้ไว้"
+        reset_account_with_sample_data: "รีเซ็ตและโหลดข้อมูลตัวอย่าง"
+        reset_account_with_sample_data_warning: "ลบข้อมูลเดิมทั้งหมดแล้วโหลดข้อมูลตัวอย่างใหม่ เพื่อให้คุณสำรวจด้วยข้อมูลที่เตรียมไว้"
+        email: "อีเมล"
+        first_name: "ชื่อ"
+        group_form_input_placeholder: "กรอกชื่อกลุ่ม"
+        group_form_label: "ชื่อกลุ่ม"
+        group_title: "สมาชิกกลุ่ม"
+        household_form_input_placeholder: "กรอกชื่อครัวเรือน"
+        household_form_label: "ชื่อครัวเรือน"
+        household_subtitle: "ผู้ที่ได้รับเชิญสามารถเข้าสู่ระบบบัญชี%{moniker}ของคุณและเข้าถึงทรัพยากรที่แชร์ได้"
+        household_title: "ครัวเรือน"
+        invitation_link: "ลิงก์คำเชิญ"
+        invite_member: "เพิ่มสมาชิก"
+        invite_multiple: "เพิ่มสมาชิกหลายคน"
+        last_name: "นามสกุล"
+        page_title: "ข้อมูลโปรไฟล์"
+        pending: "รอดำเนินการ"
+        profile_subtitle: "ปรับแต่งวิธีที่คุณแสดงใน %{product_name}"
+        profile_title: "ส่วนตัว"
+        remove_invitation: "ลบคำเชิญ"
+        remove_member: "ลบสมาชิก"
+        resend_confirmation_link: "ขออีเมลยืนยันใหม่"
+        save: "บันทึก"
+        unconfirmed_email_notice_html: "คุณขอเปลี่ยนอีเมลเป็น %{email} กรุณาตรวจสอบอีเมลและกดยืนยันเพื่อให้การเปลี่ยนมีผล หากยังไม่ได้รับอีเมล โปรดตรวจสอบโฟลเดอร์สแปม หรือ%{resend_link}"

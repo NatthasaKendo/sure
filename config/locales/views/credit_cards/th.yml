@@ -1,0 +1,76 @@
+---
+th:
+  credit_cards:
+    due:
+      in_days:
+        zero: "ครบกำหนดวันนี้"
+        one: "ครบกำหนดพรุ่งนี้"
+        other: "ครบกำหนดในอีก %{count} วัน"
+      overdue:
+        one: "ครบกำหนดเมื่อวาน"
+        other: "เลยกำหนด %{count} วัน"
+    edit:
+      edit: "แก้ไข %{account}"
+    form:
+      annual_fee: "ค่าธรรมเนียมรายปี"
+      annual_fee_placeholder: "99"
+      apr: "อัตราดอกเบี้ยต่อปี (APR)"
+      apr_placeholder: "15.99"
+      available_credit: "วงเงินที่ใช้ได้"
+      available_credit_placeholder: "10000"
+      due_day: "วันครบกำหนดชำระ"
+      expiration_date: "วันหมดอายุ"
+      minimum_payment: "ยอดชำระขั้นต่ำ"
+      minimum_payment_placeholder: "100"
+      statement_close_day: "ตัดรอบบัญชีวันที่"
+      statement_cycle_description: "วันที่ของเดือนที่ตัดรอบสเตทเมนต์และวันที่ครบกำหนดชำระ เมื่อตั้งค่าแล้ว แท็บภาพรวมจะแสดงยอดของสเตทเมนต์ล่าสุดและยอดที่กำลังสะสมสำหรับรอบถัดไป บัตรที่เชื่อมไว้จะกรอกให้อัตโนมัติและคงค่าที่คุณตั้งเองไว้"
+      sophtron_balance_sign_auto: "อัตโนมัติ"
+      sophtron_balance_sign_credit: "เครดิต (ธนาคารเป็นหนี้คุณ)"
+      sophtron_balance_sign_debt: "หนี้ (คุณเป็นหนี้ธนาคาร)"
+      sophtron_balance_sign_description: "ใช้การกำหนดเองเฉพาะเมื่อ Sophtron รายงานเครื่องหมายที่กำกวม โหมดอัตโนมัติยังคงกลับเครื่องหมายยอดและรายการของบัตรเครดิต การกำหนดเองจะแก้เครื่องหมายรายการของบัตรนี้ในการซิงค์ครั้งถัดไปด้วย"
+      sophtron_balance_sign_label: "ความหมายของยอดคงเหลือจาก Sophtron"
+      simplefin_balance_sign_auto: "อัตโนมัติ"
+      simplefin_balance_sign_credit: "เครดิต (ธนาคารเป็นหนี้คุณ)"
+      simplefin_balance_sign_debt: "หนี้ (คุณเป็นหนี้ธนาคาร)"
+      simplefin_balance_sign_description: "ใช้การกำหนดเองเฉพาะเมื่อ SimpleFIN รายงานเครื่องหมายที่กำกวม โหมดอัตโนมัติยังคงใช้ประวัติรายการและยอดคงเหลือจากผู้ให้บริการ"
+      simplefin_balance_sign_label: "ความหมายของยอดคงเหลือจาก SimpleFIN"
+      treat_balance_as_available_credit_description: "เปิดหากธนาคารรายงานยอดคงเหลือของบัตรนี้เป็นวงเงินที่เหลือใช้ได้ แทนที่จะเป็นยอดที่ค้างชำระ ระบบจะคำนวณหนี้จากวงเงินที่ธนาคารรายงาน หรือจากช่องวงเงินที่ใช้ได้หากธนาคารไม่ได้ให้ข้อมูลนี้"
+      treat_balance_as_available_credit_label: "ยอดคงเหลือคือวงเงินที่ใช้ได้"
+    tabs:
+      overview:
+        above_minimum: "สเตทเมนต์นี้มียอด %{balance} สูงกว่ายอดขั้นต่ำ %{minimum} การชำระเพียงขั้นต่ำจะทำให้ยอดคงเหลือค้างอยู่บนบัตรตามอัตรา APR นี้"
+        annual_percentage_rate: "อัตราดอกเบี้ยต่อปี"
+        apr: "APR"
+        balance_carried_label: "ยอดยกไป"
+        balance_updates: "การอัปเดตยอดคงเหลือ"
+        charges: "ค่าใช้จ่าย"
+        estimated_interest_label: "ดอกเบี้ยโดยประมาณ"
+        monthly_rate_label: "อัตรารายเดือน"
+        per_month: "%{amount}/เดือน"
+        closes_on_days:
+          zero: "ตัดรอบสเตทเมนต์ %{date} (วันนี้)"
+          one: "ตัดรอบสเตทเมนต์ %{date} (1 วัน)"
+          other: "ตัดรอบสเตทเมนต์ %{date} (%{count} วัน)"
+        due_overdue_days:
+          one: "ครบกำหนด %{date} (เลยกำหนด 1 วัน)"
+          other: "ครบกำหนด %{date} (เลยกำหนด %{count} วัน)"
+        due_on_days:
+          zero: "ครบกำหนด %{date} (วันนี้)"
+          one: "ครบกำหนด %{date} (1 วัน)"
+          other: "ครบกำหนด %{date} (%{count} วัน)"
+        credit_toward_next: "เครดิตสำหรับสเตทเมนต์ถัดไป"
+        edit_card_details: "แก้ไขรายละเอียดบัตร"
+        payments_applied: "การชำระที่นำมาหัก"
+        scheduled_payment: "กำหนดชำระ %{amount} วันที่ %{date}"
+        since_last_statement: "ตั้งแต่สเตทเมนต์ล่าสุด"
+        statement_balance: "ยอดสเตทเมนต์"
+        status_paid: "ชำระแล้ว"
+        status_partial: "ชำระบางส่วน"
+        multi_currency_unavailable: "สเตทเมนต์นี้รวมรายการที่บันทึกในหลายสกุลเงิน ซึ่งรวมยอดที่นี่ไม่ได้หากไม่มีอัตราแลกเปลี่ยนครบทุกสกุล ระบบจึงเว้นยอดว่างไว้แทนการเดา"
+        no_cycle_description: "ตั้งวันที่ตัดรอบสเตทเมนต์และวันที่ครบกำหนดชำระ แท็บนี้จะแสดงยอดของสเตทเมนต์ล่าสุดและยอดที่กำลังสะสมสำหรับรอบถัดไป บัตรที่เชื่อมไว้มักกรอกให้อัตโนมัติ"
+        no_cycle_title: "ยังไม่ได้ตั้งรอบสเตทเมนต์"
+        unknown: "ไม่ทราบ"
+    new:
+      title: "กรอกรายละเอียดบัตรเครดิต"
+    update:
+      sophtron_balance_sign_error: "ใช้ความหมายของยอดคงเหลือจาก Sophtron ไม่ได้ ระบบคงการตั้งค่าเดิมไว้ กรุณาลองใหม่"
