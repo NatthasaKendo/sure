@@ -147,6 +147,15 @@ class Import::ThaiStatementImportFlowTest < ActionDispatch::IntegrationTest
     assert_match I18n.t("thai_statement_import.errors.encrypted_pdf"), response.body
   end
 
+  test "an unexpected parser failure is reported as an unreadable PDF" do
+    ThaiStatement.stubs(:parse).raises(RuntimeError, "boom")
+
+    patch import_upload_url(@import), params: { import: { account_id: @account.id, import_file: statement_file } }
+
+    assert_response :unprocessable_entity
+    assert_match I18n.t("thai_statement_import.errors.unreadable_pdf"), response.body
+  end
+
   test "uploading a file that is not a PDF is rejected" do
     patch import_upload_url(@import), params: { import: { account_id: @account.id, import_file: file_fixture_upload("imports/valid.csv", "text/csv") } }
 

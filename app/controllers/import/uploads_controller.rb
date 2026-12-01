@@ -123,6 +123,11 @@ class Import::UploadsController < ApplicationController
           return
         rescue ThaiStatement::Error => e
           error = t("thai_statement_import.errors.#{e.i18n_key}")
+        rescue StandardError => e
+          # A PDF the parser chokes on in an unforeseen way is still just an
+          # unreadable upload to the user, not a 500.
+          Rails.logger.error("Thai statement import #{@import.id} failed: #{e.class}: #{e.message}")
+          error = t("thai_statement_import.errors.unreadable_pdf")
         end
       end
 

@@ -108,8 +108,10 @@ class ImportsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button", text: "Import from Actual Budget", count: 1
     assert_select "button", text: "Import from Quicken (QIF)", count: 1
     assert_select "button", text: "Import from YNAB", count: 1
-    assert_select "span", text: "Import accounts first to unlock this option.", count: 2
-    assert_select "div[aria-disabled=true]", count: 2
+    assert_select "button", text: I18n.t("thai_statement_import.option_label"), count: 0
+    assert_select "div[aria-disabled=true]", text: /#{Regexp.escape(I18n.t("thai_statement_import.option_label"))}/, count: 1
+    assert_select "span", text: "Import accounts first to unlock this option.", count: 3
+    assert_select "div[aria-disabled=true]", count: 3
   end
 
   test "creates import" do
