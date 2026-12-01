@@ -1,0 +1,38 @@
+<%# The container query lets the card grids respond to the content width, which
+    shrinks when the sidebars are open. %>
+<div class="@container space-y-6 pb-6 lg:pb-12">
+  <header class="flex items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
+      <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
+    </div>
+
+    <% unless Current.user.guest? %>
+      <%= render DS::Link.new(text: t(".settings"), variant: :secondary, icon: "settings-2", href: edit_house_plan_path, frame: :modal) %>
+    <% end %>
+  </header>
+
+  <%= render "house_plans/stats", plan: @house_plan, current_row: @current_row, latest_actual: @latest_actual, affordability: @affordability %>
+
+  <% if @item_actuals.total_shortfall.positive? %>
+    <%= render DS::Alert.new(variant: :warning,
+                             title: t(".over_plan.title"),
+                             message: t(".over_plan.message", amount: plan_money(@house_plan, @item_actuals.total_shortfall))) %>
+  <% end %>
+
+  <%= render "house_plans/projection_chart", plan: @house_plan, projection: @projection %>
+
+  <%= render "house_plans/scenarios", plan: @house_plan, evaluations: @evaluations %>
+
+  <div class="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">
+    <%= render "house_plans/timeline", plan: @house_plan, projection: @projection %>
+    <%= render "house_plans/calculator", plan: @house_plan, calculator: @calculator, affordability: @affordability %>
+  </div>
+
+  <%= render "house_plans/items", plan: @house_plan, item_actuals: @item_actuals %>
+
+  <div class="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">
+    <%= render "house_plans/actual_log", plan: @house_plan, projection: @projection, actual_balances: @actual_balances, manual_actuals: @manual_actuals %>
+    <%= render "house_plans/tasks", plan: @house_plan %>
+  </div>
+</div>

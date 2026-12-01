@@ -1,0 +1,16 @@
+<%# locals: (plan:, projection:) %>
+<% series = plan_projection_series(plan, projection) %>
+<%= render DS::Card.new do %>
+  <h2 class="text-sm font-medium text-primary"><%= t(".title") %></h2>
+  <p class="text-xs text-secondary mb-4"><%= t(".description") %></p>
+
+  <% if series %>
+    <div id="house-plan-chart"
+         class="w-full min-h-52 privacy-sensitive"
+         data-controller="time-series-chart"
+         data-time-series-chart-data-value="<%= series.to_json %>"
+         draggable="false"></div>
+  <% else %>
+    <p class="text-sm text-secondary"><%= t(".empty") %></p>
+  <% end %>
+<% end %>

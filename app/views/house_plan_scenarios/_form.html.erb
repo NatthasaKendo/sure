@@ -1,0 +1,26 @@
+<%# locals: (scenario:) %>
+<%= render "shared/form_errors", model: scenario if scenario.errors.any? %>
+
+<%= styled_form_with model: scenario,
+                     url: scenario.persisted? ? house_plan_scenario_path(scenario) : house_plan_scenarios_path,
+                     method: scenario.persisted? ? :patch : :post,
+                     class: "space-y-4" do |f| %>
+  <div class="grid grid-cols-2 gap-4">
+    <%= f.text_field :name, label: t("house_plan_scenarios.form.name"), required: true, autofocus: true %>
+    <%= f.month_field :purchase_month, label: t("house_plan_scenarios.form.purchase_month"), value: HousePlan::Month.param(scenario.purchase_month), required: true,
+                      help_text: plan_month_label(scenario.purchase_month) %>
+    <%= f.number_field :house_price, label: t("house_plan_scenarios.form.house_price"), min: 0, step: 1, required: true %>
+    <%= f.number_field :down_payment, label: t("house_plan_scenarios.form.down_payment"), min: 0, step: 1, required: true %>
+    <%= f.number_field :annual_rate, label: t("house_plan_scenarios.form.annual_rate"), min: 0, max: 100, step: "0.01", required: true %>
+    <%= f.number_field :years, label: t("house_plan_scenarios.form.years"), min: 1, max: 50, step: 1, required: true %>
+    <%= f.number_field :other_costs, label: t("house_plan_scenarios.form.other_costs"), min: 0, step: 1, required: true,
+                       help_text: t("house_plan_scenarios.form.other_costs_hint") %>
+    <%= f.number_field :extra_monthly, label: t("house_plan_scenarios.form.extra_monthly"), min: 0, step: 1, required: true,
+                       help_text: t("house_plan_scenarios.form.extra_monthly_hint") %>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <%= render DS::Button.new(text: t("house_plans.cancel"), variant: :secondary, type: :button, data: { action: "DS--dialog#close" }) %>
+    <%= render DS::Button.new(text: t("house_plans.save"), type: :submit) %>
+  </div>
+<% end %>

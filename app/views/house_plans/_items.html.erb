@@ -1,0 +1,39 @@
+<%# locals: (plan:, item_actuals:) %>
+<section class="space-y-3">
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
+      <p class="text-xs text-secondary"><%= t(".description") %></p>
+    </div>
+    <% unless Current.user.guest? %>
+      <%= render DS::Link.new(text: t(".add"), variant: :secondary, size: :sm, icon: "plus", href: new_house_plan_item_path, frame: :modal) %>
+    <% end %>
+  </div>
+
+  <% if plan.items.empty? %>
+    <%= render DS::Card.new do %>
+      <p class="text-sm text-secondary"><%= t(".empty") %></p>
+    <% end %>
+  <% else %>
+    <%= render DS::Table.new(rows: plan.items, label: t(".title")) do |table| %>
+      <% table.with_column(t(".name")) { |item| tag.span(item.name, class: "font-medium text-primary") } %>
+      <% table.with_column(t(".kind")) { |item| render DS::Pill.new(label: t("house_plans.kinds.#{item.kind}"), tone: HousePlansHelper::KIND_TONES.fetch(item.kind), marker: false, size: :sm) } %>
+      <% table.with_column(t(".amount"), numeric: true, class: "privacy-sensitive") { |item| "#{item.expense? ? "−" : "+"}#{plan_money(plan, item.amount)}" } %>
+      <% table.with_column(t(".actual"), numeric: true, class: "privacy-sensitive") do |item| %>
+        <%= render "house_plans/item_actual", plan: plan, item: item, item_actuals: item_actuals %>
+      <% end %>
+      <% table.with_column(t(".start_month")) { |item| plan_month_label(item.start_month) } %>
+      <% table.with_column(t(".end_month")) { |item| item.lump_sum? ? "" : (item.end_month ? plan_month_label(item.end_month) : t(".ongoing")) } %>
+      <% table.with_column(t(".notes")) { |item| tag.span(item.notes, class: "text-xs text-secondary") } %>
+      <% unless Current.user.guest? %>
+        <% table.with_column(t(".actions"), align: :right) do |item| %>
+          <div class="flex justify-end gap-1">
+            <%= render DS::Link.new(variant: :icon, icon: "pencil", size: :sm, href: edit_house_plan_item_path(item), frame: :modal, title: t(".edit"), aria_label: t(".edit")) %>
+            <%= render DS::Button.new(variant: :icon, icon: "trash-2", size: :sm, href: house_plan_item_path(item), method: :delete,
+                                      confirm: t(".delete_confirm"), title: t(".delete"), aria_label: t(".delete")) %>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>

@@ -1,0 +1,33 @@
+<%# locals: (plan:, current_row:, latest_actual:, affordability:) %>
+<section class="grid grid-cols-1 @2xl:grid-cols-2 @5xl:grid-cols-4 gap-3" aria-label="<%= t(".label") %>">
+  <%= render DS::Card.new do %>
+    <p class="text-xs font-medium uppercase tracking-wide text-secondary"><%= t(".saving_this_month") %></p>
+    <p class="text-3xl font-medium text-primary tabular-nums mt-2 privacy-sensitive"><%= plan_money(plan, current_row&.monthly_savings || 0) %></p>
+    <p class="text-xs text-secondary mt-1"><%= plan_month_label(current_row&.month) %></p>
+  <% end %>
+
+  <%= render DS::Card.new do %>
+    <p class="text-xs font-medium uppercase tracking-wide text-secondary"><%= t(".projected_cash") %></p>
+    <p class="text-3xl font-medium text-primary tabular-nums mt-2 privacy-sensitive"><%= plan_money(plan, current_row&.balance || 0) %></p>
+    <p class="text-xs text-secondary mt-1"><%= t(".end_of_month", month: plan_month_label(current_row&.month)) %></p>
+  <% end %>
+
+  <%= render DS::Card.new do %>
+    <p class="text-xs font-medium uppercase tracking-wide text-secondary"><%= t(".actual_vs_plan") %></p>
+    <% if latest_actual %>
+      <p class="text-3xl font-medium text-primary tabular-nums mt-2 privacy-sensitive"><%= plan_money(plan, latest_actual[:balance]) %></p>
+      <p class="text-xs mt-1 tabular-nums <%= latest_actual[:difference].nil? || latest_actual[:difference] >= 0 ? "text-success" : "text-destructive" %>">
+        <%= plan_month_label(latest_actual[:month]) %><% if latest_actual[:difference] %> · <%= plan_signed_money(plan, latest_actual[:difference]) %><% end %>
+      </p>
+    <% else %>
+      <p class="text-3xl font-medium text-secondary mt-2">—</p>
+      <p class="text-xs text-secondary mt-1"><%= t(".no_actual_yet") %></p>
+    <% end %>
+  <% end %>
+
+  <%= render DS::Card.new do %>
+    <p class="text-xs font-medium uppercase tracking-wide text-secondary"><%= t(".comfortable_loan") %></p>
+    <p class="text-3xl font-medium text-primary tabular-nums mt-2 privacy-sensitive"><%= plan_money(plan, affordability.comfort_loan) %></p>
+    <p class="text-xs text-secondary mt-1"><%= t(".payment_up_to", amount: plan_money(plan, plan.comfort_payment)) %></p>
+  <% end %>
+</section>

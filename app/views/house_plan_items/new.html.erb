@@ -1,0 +1,6 @@
+<%= render DS::Dialog.new(width: "lg") do |dialog| %>
+  <% dialog.with_header(title: t(".title")) %>
+  <% dialog.with_body do %>
+    <%= render "house_plan_items/form", item: @item, plan: @house_plan %>
+  <% end %>
+<% end %>
