@@ -118,7 +118,8 @@
       <%= form.submit t(".qif_submit"), disabled: @import.complete? %>
     <% end %>
   </div>
-
+<% elsif @import.is_a?(ThaiStatementImport) %>
+  <%= render "import/uploads/thai_statement_import", import: @import %>
 <% else %>
   <%# ── Standard CSV upload ── %>
   <div class="space-y-4" data-controller="drag-and-drop-import">

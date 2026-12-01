@@ -1,0 +1,39 @@
+---
+en:
+  thai_statement_import:
+    option_label: Thai bank statement (PDF)
+    uploaded:
+      one: Read %{count} transaction from the statement. Review it below.
+      other: Read %{count} transactions from the statement. Review them below.
+    banks:
+      kasikorn: Kasikorn (KBank)
+      krungthai: Krungthai (KTB)
+    upload:
+      title: Import a Thai bank statement
+      description: Upload a Kasikorn (KBank) or Krungthai (KTB) statement PDF. The transactions are read from the file and shown for review before anything is imported.
+      account_label: Import into account
+      account_placeholder: Select a THB account
+      browse: Browse
+      file_prompt: to choose the statement PDF
+      file_hint: PDF only. Password-protected statements are not supported.
+      submit: Read statement
+      no_thb_accounts: Thai statements are in Thai baht. Add a THB account first, then come back to import the statement.
+    errors:
+      file_required: Choose a statement PDF to upload.
+      account_required: Choose the account to import into.
+      encrypted_pdf: This PDF is password-protected. Remove the password and upload it again.
+      unreadable_pdf: This file could not be read as a PDF.
+      unsupported_bank: This does not look like a Kasikorn or Krungthai statement. Only those two banks are supported.
+      no_transactions: No transactions could be read from this statement.
+      currency_mismatch: Thai statements are in THB, so they can only be imported into a THB account.
+    review:
+      summary:
+        one: "%{bank} statement: %{count} transaction will be imported into %{account}."
+        other: "%{bank} statement: %{count} transactions will be imported into %{account}."
+      warnings_title: Check these before importing
+    warnings:
+      unsupported_bank: Unrecognized bank statement format. Supported banks are Krungthai and Kasikorn.
+      no_layout: Could not detect the column layout of this %{bank} statement.
+      no_transactions: No transactions were read from this %{bank} statement.
+      balance_mismatch: "Row %{date}: balance %{balance} does not match the running balance %{expected}."
+      invalid_date: "Row %{date}: the date is not valid, so the row was skipped."

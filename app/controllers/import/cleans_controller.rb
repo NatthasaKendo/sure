@@ -6,7 +6,13 @@ class Import::CleansController < ApplicationController
 
   def show
     unless @import.configured?
-      redirect_path = @import.is_a?(PdfImport) ? import_path(@import) : import_configuration_path(@import)
+      redirect_path = if @import.is_a?(PdfImport)
+        import_path(@import)
+      elsif @import.is_a?(ThaiStatementImport)
+        import_upload_path(@import)
+      else
+        import_configuration_path(@import)
+      end
       return redirect_to redirect_path, alert: t(".not_configured")
     end
 
