@@ -140,8 +140,8 @@ RSpec.describe 'API V1 Imports', type: :request do
           },
           type: {
             type: :string,
-            enum: Import::TYPES - %w[MonarchImport],
-            description: 'Import type (defaults to TransactionImport). MonarchImport imports are created in the web app; requesting one here returns 422 unsupported_type.'
+            enum: Import::TYPES - %w[MonarchImport ThaiStatementImport],
+            description: 'Import type (defaults to TransactionImport). MonarchImport and ThaiStatementImport imports are created in the web app; requesting one here returns 422 unsupported_type.'
           },
           account_id: {
             type: :string,

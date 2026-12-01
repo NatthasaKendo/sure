@@ -8325,10 +8325,9 @@ paths:
                   - PdfImport
                   - QifImport
                   - SureImport
-                  - ThaiStatementImport
                   description: Import type (defaults to TransactionImport). MonarchImport
-                    imports are created in the web app; requesting one here returns
-                    422 unsupported_type.
+                    and ThaiStatementImport imports are created in the web app; requesting
+                    one here returns 422 unsupported_type.
                 account_id:
                   type: string
                   format: uuid
@@ -8440,10 +8439,9 @@ paths:
                   - PdfImport
                   - QifImport
                   - SureImport
-                  - ThaiStatementImport
                   description: Import type (defaults to TransactionImport). MonarchImport
-                    imports are created in the web app; requesting one here returns
-                    422 unsupported_type.
+                    and ThaiStatementImport imports are created in the web app; requesting
+                    one here returns 422 unsupported_type.
                 account_id:
                   type: string
                   format: uuid
