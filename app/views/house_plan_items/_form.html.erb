@@ -1,0 +1,48 @@
+<%# locals: (item:, plan:) %>
+<%= render "shared/form_errors", model: item if item.errors.any? %>
+
+<%= styled_form_with model: item,
+                     url: item.persisted? ? house_plan_item_path(item) : house_plan_items_path,
+                     method: item.persisted? ? :patch : :post,
+                     class: "space-y-4",
+                     data: { controller: "house-plan-item-form" } do |f| %>
+  <div class="grid grid-cols-2 gap-4">
+    <div class="col-span-2">
+      <%= f.text_field :name, label: t("house_plan_items.form.name"), required: true, autofocus: true %>
+    </div>
+    <%= f.select :kind, HousePlanItem.kinds.keys.map { |kind| [ t("house_plans.kinds.#{kind}"), kind ] },
+                 { label: t("house_plan_items.form.kind") },
+                 { data: { house_plan_item_form_target: "kind", action: "change->house-plan-item-form#refresh" } } %>
+    <%= f.number_field :amount, label: t("house_plan_items.form.amount"), min: 0, step: "0.01", required: true %>
+    <%= f.month_field :start_month, label: t("house_plan_items.form.start_month"), value: HousePlan::Month.param(item.start_month), required: true,
+                      help_text: plan_month_label(item.start_month) %>
+    <div data-house-plan-item-form-target="recurringOnly">
+      <%= f.month_field :end_month, label: t("house_plan_items.form.end_month"), value: HousePlan::Month.param(item.end_month),
+                        help_text: item.end_month ? plan_month_label(item.end_month) : t("house_plan_items.form.ongoing") %>
+    </div>
+    <div class="col-span-2">
+      <%= f.text_field :notes, label: t("house_plan_items.form.notes") %>
+    </div>
+  </div>
+
+  <fieldset data-house-plan-item-form-target="recurringOnly">
+    <legend class="text-sm font-medium text-primary"><%= t("house_plan_items.form.categories") %></legend>
+    <p class="text-xs text-secondary mb-2"><%= t("house_plan_items.form.categories_hint") %></p>
+    <%# Sent even when nothing is ticked, so unticking every category unlinks them. %>
+    <%= hidden_field_tag "house_plan_item[category_ids][]", "", id: nil %>
+    <div class="flex flex-wrap gap-x-4 gap-y-1 max-h-40 overflow-y-auto">
+      <% Current.family.categories.alphabetically.each do |category| %>
+        <label class="flex items-center gap-2 cursor-pointer py-1">
+          <%= check_box_tag "house_plan_item[category_ids][]", category.id, item.category_ids.include?(category.id),
+                            id: "house_plan_item_category_ids_#{category.id}", class: "checkbox checkbox--light shrink-0" %>
+          <span class="text-sm text-primary"><%= category.name %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div class="flex justify-end gap-2">
+    <%= render DS::Button.new(text: t("house_plans.cancel"), variant: :secondary, type: :button, data: { action: "DS--dialog#close" }) %>
+    <%= render DS::Button.new(text: t("house_plans.save"), type: :submit) %>
+  </div>
+<% end %>

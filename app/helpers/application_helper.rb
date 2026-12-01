@@ -158,6 +158,19 @@ module ApplicationHelper
     end
   end
 
+  # The house-buying savings plan. Desktop-only for the same reason as the
+  # portfolio hub: the bottom bar is already full on a phone.
+  def house_plan_nav_item
+    {
+      name: t("house_plans.nav"),
+      path: house_plan_path,
+      icon: "house",
+      icon_custom: false,
+      active: page_active?(house_plan_path),
+      desktop_only: true
+    }
+  end
+
   # The family-wide investment hub. Preview-gated (hidden entirely without the
   # flag) and desktop-only: the bottom bar already carries five entries at the
   # width it has, and the hub is a wide, multi-section page. `desktop_only`

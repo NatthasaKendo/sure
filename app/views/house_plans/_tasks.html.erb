@@ -1,0 +1,31 @@
+<%# locals: (plan:) %>
+<%= render DS::Card.new do %>
+  <h2 class="text-sm font-medium text-primary"><%= t(".title") %></h2>
+  <p class="text-xs text-secondary mb-3"><%= plan.tasks.count(&:done) %> / <%= plan.tasks.size %></p>
+
+  <ul class="space-y-1 mb-3">
+    <% plan.tasks.each do |task| %>
+      <li class="flex items-center gap-3 py-1">
+        <%= button_to house_plan_task_path(task), method: :patch, params: { house_plan_task: { done: !task.done } },
+                      class: "flex items-center gap-3 flex-1 text-left", disabled: Current.user.guest?,
+                      aria: { pressed: task.done } do %>
+          <%= icon(task.done ? "check-circle-2" : "circle", color: task.done ? "success" : "default") %>
+          <span class="text-sm <%= task.done ? "line-through text-secondary" : "text-primary" %>"><%= task.title %></span>
+        <% end %>
+        <% unless Current.user.guest? %>
+          <%= render DS::Button.new(variant: :icon, icon: "x", size: :sm, href: house_plan_task_path(task), method: :delete,
+                                    title: t(".remove"), aria_label: t(".remove")) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% unless Current.user.guest? %>
+    <%= styled_form_with url: house_plan_tasks_path, scope: :house_plan_task, class: "flex items-end gap-2" do |f| %>
+      <div class="flex-1">
+        <%= f.text_field :title, label: false, placeholder: t(".add_placeholder"), required: true %>
+      </div>
+      <%= render DS::Button.new(type: :submit, text: t(".add"), variant: :secondary) %>
+    <% end %>
+  <% end %>
+<% end %>

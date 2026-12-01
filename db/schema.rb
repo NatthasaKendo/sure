@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -364,6 +364,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_120000) do
     t.index ["budget_id", "category_id"], name: "index_budget_categories_on_budget_id_and_category_id", unique: true
     t.index ["category_id"], name: "index_budget_categories_on_category_id"
     t.check_constraint "rolled_over_amount >= 0::numeric", name: "chk_budget_categories_rolled_over_amount_non_negative"
+  end
+
+  create_table "budget_import_mappings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.uuid "family_id", null: false
+    t.string "source_id", null: false
+    t.string "source_kind", null: false
+    t.uuid "target_id", null: false
+    t.string "target_type", null: false
+    t.datetime "updated_at", null: false
+    t.index ["family_id", "source_kind", "source_id"], name: "index_budget_import_mappings_on_family_and_source", unique: true
+    t.index ["family_id"], name: "index_budget_import_mappings_on_family_id"
   end
 
   create_table "budget_shares", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -1226,6 +1238,95 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_120000) do
     t.index ["account_provider_id"], name: "index_holdings_on_account_provider_id"
     t.index ["provider_security_id"], name: "index_holdings_on_provider_security_id"
     t.index ["security_id"], name: "index_holdings_on_security_id"
+  end
+
+  create_table "house_plan_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.datetime "created_at", null: false
+    t.uuid "house_plan_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_house_plan_accounts_on_account_id"
+    t.index ["house_plan_id", "account_id"], name: "index_house_plan_accounts_on_house_plan_id_and_account_id", unique: true
+    t.index ["house_plan_id"], name: "index_house_plan_accounts_on_house_plan_id"
+  end
+
+  create_table "house_plan_actuals", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.decimal "balance", precision: 19, scale: 4, null: false
+    t.datetime "created_at", null: false
+    t.uuid "house_plan_id", null: false
+    t.date "month", null: false
+    t.text "notes"
+    t.datetime "updated_at", null: false
+    t.index ["house_plan_id", "month"], name: "index_house_plan_actuals_on_house_plan_id_and_month", unique: true
+    t.index ["house_plan_id"], name: "index_house_plan_actuals_on_house_plan_id"
+  end
+
+  create_table "house_plan_item_categories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "category_id", null: false
+    t.datetime "created_at", null: false
+    t.uuid "house_plan_item_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_house_plan_item_categories_on_category_id"
+    t.index ["house_plan_item_id", "category_id"], name: "index_house_plan_item_categories_unique", unique: true
+    t.index ["house_plan_item_id"], name: "index_house_plan_item_categories_on_house_plan_item_id"
+  end
+
+  create_table "house_plan_items", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.decimal "amount", precision: 19, scale: 4, null: false
+    t.datetime "created_at", null: false
+    t.date "end_month"
+    t.uuid "house_plan_id", null: false
+    t.string "kind", null: false
+    t.string "name", null: false
+    t.text "notes"
+    t.date "start_month", null: false
+    t.datetime "updated_at", null: false
+    t.index ["house_plan_id"], name: "index_house_plan_items_on_house_plan_id"
+    t.check_constraint "kind::text = ANY (ARRAY['income'::character varying::text, 'expense'::character varying::text, 'lump_sum'::character varying::text])", name: "chk_house_plan_items_kind"
+  end
+
+  create_table "house_plan_scenarios", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.decimal "annual_rate", precision: 7, scale: 4, default: "6.0", null: false
+    t.datetime "created_at", null: false
+    t.decimal "down_payment", precision: 19, scale: 4, default: "0.0", null: false
+    t.decimal "extra_monthly", precision: 19, scale: 4, default: "0.0", null: false
+    t.decimal "house_price", precision: 19, scale: 4, null: false
+    t.uuid "house_plan_id", null: false
+    t.string "name", null: false
+    t.decimal "other_costs", precision: 19, scale: 4, default: "0.0", null: false
+    t.date "purchase_month", null: false
+    t.datetime "updated_at", null: false
+    t.integer "years", default: 30, null: false
+    t.index ["house_plan_id"], name: "index_house_plan_scenarios_on_house_plan_id"
+  end
+
+  create_table "house_plan_tasks", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.boolean "done", default: false, null: false
+    t.uuid "house_plan_id", null: false
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index ["house_plan_id"], name: "index_house_plan_tasks_on_house_plan_id"
+  end
+
+  create_table "house_plans", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.decimal "bank_dsr_max_pct", precision: 7, scale: 2, default: "50.0", null: false
+    t.decimal "bank_dsr_min_pct", precision: 7, scale: 2, default: "40.0", null: false
+    t.decimal "comfort_pct", precision: 7, scale: 2, default: "30.0", null: false
+    t.datetime "created_at", null: false
+    t.string "currency", null: false
+    t.integer "emergency_months", default: 3, null: false
+    t.uuid "family_id", null: false
+    t.date "gov_measure_end"
+    t.decimal "gross_income", precision: 19, scale: 4, default: "0.0", null: false
+    t.integer "horizon_months", default: 72, null: false
+    t.decimal "living_expense", precision: 19, scale: 4, default: "0.0", null: false
+    t.decimal "net_income", precision: 19, scale: 4, default: "0.0", null: false
+    t.date "start_month", null: false
+    t.decimal "starting_cash", precision: 19, scale: 4, default: "0.0", null: false
+    t.datetime "updated_at", null: false
+    t.index ["family_id"], name: "index_house_plans_on_family_id", unique: true
+    t.check_constraint "horizon_months > 0", name: "chk_house_plans_horizon_positive"
   end
 
   create_table "ibkr_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3194,6 +3295,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_120000) do
   add_foreign_key "brex_items", "families"
   add_foreign_key "budget_categories", "budgets", on_delete: :cascade
   add_foreign_key "budget_categories", "categories"
+  add_foreign_key "budget_import_mappings", "families", on_delete: :cascade
   add_foreign_key "budget_shares", "users", column: "owner_id"
   add_foreign_key "budget_shares", "users", column: "viewer_id"
   add_foreign_key "budgets", "families"
@@ -3265,6 +3367,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_120000) do
   add_foreign_key "holdings", "accounts", on_delete: :cascade
   add_foreign_key "holdings", "securities"
   add_foreign_key "holdings", "securities", column: "provider_security_id"
+  add_foreign_key "house_plan_accounts", "accounts", on_delete: :cascade
+  add_foreign_key "house_plan_accounts", "house_plans", on_delete: :cascade
+  add_foreign_key "house_plan_actuals", "house_plans", on_delete: :cascade
+  add_foreign_key "house_plan_item_categories", "categories", on_delete: :cascade
+  add_foreign_key "house_plan_item_categories", "house_plan_items", on_delete: :cascade
+  add_foreign_key "house_plan_items", "house_plans", on_delete: :cascade
+  add_foreign_key "house_plan_scenarios", "house_plans", on_delete: :cascade
+  add_foreign_key "house_plan_tasks", "house_plans", on_delete: :cascade
+  add_foreign_key "house_plans", "families", on_delete: :cascade
   add_foreign_key "ibkr_accounts", "ibkr_items"
   add_foreign_key "ibkr_items", "families"
   add_foreign_key "impersonation_session_logs", "impersonation_sessions"

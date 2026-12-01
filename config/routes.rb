@@ -549,6 +549,13 @@ Rails.application.routes.draw do
     end
   end
 
+  resource :house_plan, only: %i[show edit update] do
+    resources :items, controller: "house_plan_items", except: %i[index show]
+    resources :scenarios, controller: "house_plan_scenarios", except: %i[index show]
+    resources :tasks, controller: "house_plan_tasks", only: %i[create update destroy]
+    resources :actuals, controller: "house_plan_actuals", only: %i[update destroy], param: :month
+  end
+
   resources :merchants, only: :show do
     delete :clear_filter, on: :member
   end
